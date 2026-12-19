@@ -41,7 +41,6 @@
   const dialog = get('dialog');
   const media = get('.media-view');
   const steps = get('.steps');
-  const zoom = get('.zoom');
   const swap = get('.swap');
   let active, selected;
 
@@ -49,25 +48,27 @@
     const frame = alternate ? item.alternate : item;
     const img = new Image();
     img.alt = frame.alt || item.name + '界面';
+    const preview = document.createElement('button');
+    preview.type = 'button';
+    preview.setAttribute('aria-haspopup', 'dialog');
+    preview.setAttribute('aria-label', '查看' + item.name + '大图');
+    preview.append(img);
     img.onerror = () => {
       if (!img.isConnected) return;
       const link = document.createElement('a');
       link.href = active === 'station' ? 'https://ph1bo.github.io/DigiSOP-Releases/#software-ui-title' : frame.src;
       link.textContent = '打开原始界面 ↗';
       media.replaceChildren(link);
-      zoom.hidden = true;
     };
-    img.onclick = () => zoom.click();
     img.src = frame.src;
-    media.replaceChildren(img);
+    media.replaceChildren(preview);
     get('.caption').textContent = frame.text;
     swap.hidden = !item.alternate;
     if (item.alternate) {
       swap.textContent = alternate ? '查看异常样本' : '查看合格样本';
       swap.onclick = () => showFrame(item, !alternate);
     }
-    zoom.hidden = false;
-    zoom.onclick = () => {
+    preview.onclick = () => {
       const enlarged = dialog.querySelector('img');
       enlarged.src = img.src;
       enlarged.alt = img.alt;

@@ -130,9 +130,12 @@ footer {gap:16px;justify-content:space-between;padding:22px 0;border-top:1px sol
 .product-action {display:inline-flex;align-items:center;min-height:44px;margin-top:18px}
 .media {margin:0;min-width:0}
 .media-view {display:grid;place-items:center;grid-template:minmax(0,1fr)/minmax(0,1fr);aspect-ratio:1.75;background:#0c0d10;box-shadow:0 0 0 1px #ffffff2b;overflow:hidden;border-radius:12px}
-.media-view img {width:100%;height:100%;min-height:0;min-width:0;object-fit:contain;display:block;cursor:zoom-in}
+.media-view button,.media-view img {display:block;width:100%;height:100%;min-width:0;min-height:0}
+.media-view button {background:transparent;cursor:zoom-in;border-radius:inherit;padding:0}
+.media-view button:focus-visible {outline-offset:-3px}
+.media-view img {object-fit:contain}
 .steps button:focus-visible {position:relative;z-index:1}
-figcaption {display:flex;align-items:center;gap:8px 18px;margin-top:8px;font-size:clamp(15px,1.14vw,18px);line-height:1.6;color:#d4d8e0}
+figcaption {display:flex;align-items:center;gap:8px 18px;margin-top:6px;min-height:44px;font-size:clamp(15px,1.14vw,18px);line-height:1.6;color:#d4d8e0}
 .caption {flex:1;text-wrap:balance}
 figcaption button {background:none;color:var(--link);padding:6px 0;font-size:15px;white-space:nowrap}
 figcaption button:hover {background:none;text-decoration:underline;text-underline-offset:.25em}
@@ -365,7 +368,6 @@ article a:hover::after {transform:translateX(5px)}
         <figcaption>
           <span class="caption" aria-live="polite"></span>
           <button class="swap" hidden></button>
-          <button class="zoom" aria-haspopup="dialog">放大查看 ⤢</button>
         </figcaption>
       </figure>
     </div>
@@ -405,7 +407,7 @@ article a:hover::after {transform:translateX(5px)}
     </div>
   </div>
 </dialog>
-<script src="products.js?v=7"></script>
+<script src="products.js?v=8"></script>
 <script src="resources.js?v=3"></script>
 <script src="experience.js?v=7"></script>
 </body>
