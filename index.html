@@ -3,17 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DigiVision 平台 | 鼎捷数智</title>
-<meta name="description" content="了解 DigiVision 如何检查装配缺件、识别工件批号、核对操作顺序。查看平台端、视觉检测应用和智能工位应用，下载演示场景包。">
+<title>DigiVision 工业 AI 视觉检测平台 | 鼎捷数智</title>
+<meta name="description" content="了解 DigiVision 工业 AI 视觉检测平台如何检查装配缺件、识别工件批号、核对操作顺序。查看平台端、视觉检测应用和智能工位应用，下载演示场景包。">
 <link rel="icon" href="d.svg">
 <style>
 :root {
   color-scheme:dark;
-  --ink:#f6f5f2;
+  --ink:#f4f6fb;
   --body:#bbbcc2;
   --muted:#a9aab0;
   --link:#93bdff;
-  --champagne:#e5c18b;
   --accent:linear-gradient(115deg,#739aff,#a6c9ff 68%,#bdbdff);
   --line:#ffffff20;
   --radius:14px;
@@ -55,8 +54,9 @@ nav .cta {font-size:15px;min-height:44px;padding:8px 19px}
 .intro p {font-size:clamp(17px,1.35vw,21px);max-width:min(48%,26em);line-height:1.75}
 .intro .row {margin-top:32px;gap:26px}
 .intro .row a:last-child {padding:9px 0}
-.eyebrow {color:var(--champagne);font-size:clamp(14px,1vw,16px);font-weight:600;line-height:1.5;letter-spacing:.08em}
-.eyebrow span {font-size:.85em;letter-spacing:.14em;margin-left:14px}
+.eyebrow {color:var(--ink);font-size:clamp(14px,1vw,16px);font-weight:600;line-height:1.5;letter-spacing:.08em}
+.intro .eyebrow {font-size:clamp(16px,1.23vw,20px);line-height:1.55;letter-spacing:.025em;color:#dce4f2}
+.eyebrow span {color:#abb5c6;font-size:.85em;letter-spacing:.14em;margin-left:14px}
 .grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,2.2vw,36px)}
 .grid article {display:flex;flex-direction:column}
 .grid img {display:block;width:100%;height:auto;aspect-ratio:2;object-fit:cover;border-radius:var(--radius);margin-bottom:24px}
@@ -64,64 +64,52 @@ nav .cta {font-size:15px;min-height:44px;padding:8px 19px}
 article a,footer a {display:inline-flex;align-items:center;gap:.55em;align-self:flex-start;min-height:44px;font-weight:500}
 article a::after {content:'→';font-family:system-ui}
 article a[href^="https"]::after {content:'↗'}
-#resources {border-top:1px solid var(--line)}
-#panel {margin-top:24px;background:#0d0d0e;border:1px solid var(--line);padding:clamp(20px,3.2vw,48px);border-radius:18px}
+#products,#resources {
+  position:relative;isolation:isolate;border-top:1px solid var(--line);
+  --brass:218 173 97;
+  --reflection:78% 54% at 109% 69%;
+  --rim:.23;
+}
+/* Static reflected light, confined to the two lower sections. */
+#products::before,#resources::before {
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  inset:0 calc(50% - 50vw);
+  background:
+    radial-gradient(ellipse 64% 47% at 93% 32%,rgb(var(--brass) / .21),transparent 92%),
+    radial-gradient(ellipse 76% 53% at 28% 83%,rgb(var(--brass) / .066),transparent),
+    radial-gradient(ellipse var(--reflection),transparent 66%,rgb(var(--brass) / .035) 81%,rgb(var(--brass) / .11) 91%,rgb(var(--brass) / var(--rim)) 92%,rgb(var(--brass) / .065) 92.5%,transparent 106%);
+  mask-image:linear-gradient(transparent,#000 19%,#000 74%,transparent);
+}
+#resources::before {transform:scaleX(-1)}
+#panel {
+  margin-top:24px;padding:clamp(20px,3.2vw,48px);border-radius:18px;
+  border:1px solid rgb(var(--brass) / .23);
+  background:radial-gradient(ellipse 70% 90% at 100% 95%,rgb(var(--brass) / .092),transparent 85%),#0e0e0fbd;
+}
 #panel p {margin:10px 0 20px}
 #panel hr {border:0;border-top:1px solid var(--line);margin:32px 0}
 #systems span {color:var(--muted);font-size:.94em}
 #systems span+span {border-left:1px solid #ffffff36;padding-left:14px}
 #examples {display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-#examples a {padding:24px;border-radius:var(--radius);background:#18181a;border:1px solid #ffffff12;display:flex;flex-direction:column;align-items:flex-start}
+#examples a {
+  padding:24px;border-radius:var(--radius);border:1px solid rgb(var(--brass) / .19);
+  background:linear-gradient(115deg,#171717 18%,#201d18 72%,#30281b);
+  display:flex;flex-direction:column;align-items:flex-start;
+}
 #examples a:hover {background:#1c2330;border-color:#6c98dc;text-decoration:none}
 #ocr:target {border-color:#86b1f7;box-shadow:0 0 0 2px #629fff1c}
 #examples strong {color:var(--ink);font-size:1.15em;font-weight:600}
 #examples span {font-size:max(15px,.94em);color:var(--body);margin:6px 0 18px;flex:1}
 details {margin-top:18px;color:var(--body)}
 summary {padding:10px 0;color:var(--ink);font-weight:500}
-footer {justify-content:space-between;padding:22px 0;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+footer {gap:16px;justify-content:space-between;padding:22px 0;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
 .hero,main {position:relative;isolation:isolate;overflow:clip}
 .hero {background:linear-gradient(0deg,#000,transparent 18%),url(hero.png) center/cover no-repeat}
-.filaments {opacity:.8;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;overflow:visible}
 .intro h1 span {
   color:#d9e5f5;background:linear-gradient(112deg,#c0cde0,#fff 43%,#acbdd8);
   background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
 }
 .intro p {color:#c7cbd0}
-@keyframes drift {
-  0%,100% {opacity:0;transform:translateX(160px)}
-  9% {opacity:.92}
-  24% {opacity:0;transform:translateX(-95px)}
-  25%,99% {opacity:0;transform:translateX(-95px)}
-}
-@keyframes pulse {0%,100%{opacity:.22}50%{opacity:1}}
-@media (prefers-reduced-motion:no-preference) {
-  .comet {animation:drift 11s ease-out -1s infinite}
-  .late {animation-delay:-6s;animation-duration:13s}
-  .pulse {animation:pulse 5s ease-in-out infinite}
-}
-.soft,#products,#resources {position:relative;isolation:isolate}
-.soft:before,#products:before,#resources:before {
-  content:"";position:absolute;z-index:-1;pointer-events:none;width:min(48vw,760px);height:208px;
-  right:0;top:0;opacity:.87;
-  background:
-    radial-gradient(ellipse 3px 3px at 66% 40%,#fff7da,transparent),
-    radial-gradient(ellipse 13px 13px at 66% 40%,#ffb54f66,transparent),
-    radial-gradient(ellipse 2px 2px at 71% 23%,#ffcf90,transparent),
-    radial-gradient(ellipse 1.6px 1.6px at 79% 48%,#ffcf90,transparent),
-    radial-gradient(ellipse 1px 1px at 48% 64%,#ffeacb,transparent),
-    radial-gradient(ellipse 2px 2px at 94% 24%,#ffd595,transparent),
-    radial-gradient(ellipse 1.2px 1.2px at 50% 48%,#ffe7b7,transparent),
-    radial-gradient(ellipse 2px 2px at 60% 69%,#fff5c2,transparent),
-    radial-gradient(ellipse 50% 54% at 87% 28%,#cb7c1912,transparent);
-}
-.soft:after,#products:after,#resources:after {
-  content:"";position:absolute;z-index:-1;pointer-events:none;right:0;top:83px;
-  background:linear-gradient(90deg,#fff0c3,#e5aa5a88 30%,transparent);
-  width:min(16.32vw,258.4px);height:1px;transform-origin:left;transform:rotate(-16deg);
-}
-#products {border-top:1px solid var(--line)}
-#products:before,#products:after {opacity:.58;top:0}
-#products:after {top:83px}
 [hidden] {display:none!important}
 .product-tabs {display:flex;gap:clamp(24px,3.3vw,56px);border-bottom:1px solid var(--line)}
 .product-tabs button {font-size:clamp(18px,1.35vw,21px);padding:0 0 15px;color:var(--muted);background:none;border-radius:0;position:relative}
@@ -154,6 +142,7 @@ dialog::backdrop {background:#000d;backdrop-filter:blur(10px)}
 dialog img {display:block;max-width:94vw;max-height:82dvh;object-fit:contain}
 dialog button {display:block;margin:4px 12px 4px auto;min-height:44px;padding:7px 15px;font-size:16px}
 body:has(dialog[open]) {overflow:hidden}
+@media(max-width:460px) {footer {flex-direction:column;align-items:start;gap:2px}}
 @media(max-width:1010px) {
   .showcase {grid-template-columns:minmax(0,41fr) minmax(0,59fr);gap:24px}
 }
@@ -169,8 +158,6 @@ body:has(dialog[open]) {overflow:hidden}
   .product-action {order:5}
   figcaption,.zoom {font-size:14px}
   .steps button {padding:10px 0 10px 14px}
-  .filaments {height:56%;top:auto;width:140%;left:-14%;opacity:.85}
-  .soft:before,#products:before,#resources:before,.soft:after,#products:after,#resources:after {opacity:.5;translate:0 -48px}
 }
 
 @media (max-width:1080px) {
@@ -190,6 +177,8 @@ body:has(dialog[open]) {overflow:hidden}
 }
 @media (max-width:760px) {
   :root {--wrap:89%;--space:52px;--nav-height:100px}
+  #products,#resources {--reflection:55% 33% at 120% 36%;--rim:.12}
+  #products::before,#resources::before {mask-image:linear-gradient(transparent,#000 10%,#000 84%,transparent)}
   nav {flex-wrap:wrap;gap:0 24px;padding:6px 0;font-size:15px}
   .brand {width:100%}.brand img {width:30px;height:30px}
   .hero {
@@ -237,18 +226,18 @@ article a:hover::after {transform:translateX(5px)}
 .detail-view img {margin:0;width:100%;height:100%;transform-origin:var(--x) var(--y);transition:transform .64s cubic-bezier(.21,.75,.23,1);border-radius:0}
 .pin {position:absolute;z-index:2;inset:0;width:100%;height:100%;padding:0;min-height:0;background:none!important;border-radius:inherit;cursor:zoom-in}
 .pin:focus-visible {outline-offset:-3px}
-.pin span {position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:#151109c9;color:#ffe2ab;box-shadow:0 2px 12px #0006,inset 0 0 0 1px #ffe6b7}
+.pin span {position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:#061026d9;color:#ecf5ff;box-shadow:0 2px 12px #0006,inset 0 0 0 1px #c9e2ff}
 .grid article:nth-child(2) .pin[aria-expanded=false] span {left:76%;top:26%}
 .pin span:before {content:"";position:absolute;inset:6px;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat}
-.pin span:after {content:"";position:absolute;inset:-1px;box-shadow:0 0 0 1px #ffe1a4;border-radius:50%}
+.pin span:after {content:"";position:absolute;inset:-1px;box-shadow:0 0 0 1px #a9ccff;border-radius:50%}
 .pin[aria-expanded=true] {cursor:zoom-out}
 .pin[aria-expanded=true] span {left:auto;right:12px;top:12px;transform:none;background:#050505e3}
 .pin[aria-expanded=true] span:before {transform:rotate(45deg)}
 .detail-view:has(.pin[aria-expanded=true]) img {transform:scale(1.66)}
 .detail-view:has(#note0):has(.pin[aria-expanded=true]) img {transform:translateY(-9%) scale(2.05)}
 
-.detail-note {position:absolute;inset:auto 0 0;visibility:hidden;padding:30px 16px 14px;font-size:clamp(14px,1vw,16px);line-height:1.5;color:#f4f2ee;background:linear-gradient(transparent,#050608e8 32%,#040405fa);opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
-.detail-note strong {display:block;color:var(--champagne);margin-bottom:2px}
+.detail-note {position:absolute;inset:auto 0 0;visibility:hidden;padding:30px 16px 14px;font-size:clamp(14px,1vw,16px);line-height:1.5;color:#eff4ff;background:linear-gradient(transparent,#050608e8 32%,#040405fa);opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
+.detail-note strong {display:block;color:var(--ink);margin-bottom:2px}
 #note0 {inset:0 0 auto;padding:14px 49px 28px 16px;background:linear-gradient(#040405fa,#050608e8 72%,transparent)}
 .pin[aria-expanded=true]+.detail-note {visibility:visible;opacity:1;transform:none}
 #comparison {width:min(968px,94vw);border:1px solid #424751;padding:0;overflow:auto;border-radius:20px;background:#0c0c0d;max-height:92dvh;color:var(--ink)}
@@ -260,8 +249,8 @@ article a:hover::after {transform:translateX(5px)}
 .comparison-photo {--split:49%;position:relative;width:100%;aspect-ratio:968/800;overflow:hidden;border-radius:12px;background:#171719}
 .comparison-photo img {position:absolute;inset:0;width:100%;height:100%;max-height:none;max-width:none;user-select:none;pointer-events:none}
 .comparison-photo img+img {clip-path:inset(0 calc(100% - var(--split)) 0 0)}
-.divider {position:absolute;top:0;height:100%;width:2px;left:clamp(1px,var(--split),calc(100% - 1px));background:#ffdc92;transform:translateX(-50%);box-shadow:0 0 6px #19130688}
-.divider:before {content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;font-size:22px;border-radius:50%;background:#17140d;border:1px solid #fbd692;color:#ffe6b7;width:40px;height:40px}
+.divider {position:absolute;top:0;height:100%;width:2px;left:clamp(1px,var(--split),calc(100% - 1px));background:#98c2ff;transform:translateX(-50%);box-shadow:0 0 6px #06172c99}
+.divider:before {content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;font-size:22px;border-radius:50%;background:#0f1d34;border:1px solid #a6ccff;color:#c9e2ff;width:40px;height:40px}
 #wipe {position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
 .comparison-photo:focus-within {outline:2px solid var(--link);outline-offset:4px}
 .lab-options {display:flex;justify-content:space-between;gap:4px;margin-top:14px}
@@ -306,7 +295,7 @@ article a:hover::after {transform:translateX(5px)}
 <body>
 <header>
   <nav aria-label="主导航">
-    <a class="brand" href="#"><img src="d.svg" alt="">鼎捷数智<span>DigiVision 平台</span></a>
+    <a class="brand" href="#"><img src="d.svg" alt="">鼎捷数智<span>DigiVision</span></a>
     <a href="#solutions">解决方案</a>
     <a href="#products">产品中心</a>
     <a href="#resources">资源中心</a>
@@ -316,7 +305,7 @@ article a:hover::after {transform:translateX(5px)}
 <main>
   <div class="hero">
     <div class="intro">
-      <div class="eyebrow">DIGIVISION　/　工业视觉平台</div>
+      <div class="eyebrow">DigiVision 工业 AI 视觉检测平台</div>
       <h1>检查每一件产品<span>核对每一道工序</span></h1>
       <p>用工位相机检查装配、读取批号、核对操作顺序。发现异常，立即对照现场画面复核。</p>
       <div class="row">
@@ -385,7 +374,7 @@ article a:hover::after {transform:translateX(5px)}
     <div id="panel" aria-live="polite"></div>
   </section>
 </main>
-<footer>DigiVision 平台<a href="#">返回顶部 ↑</a></footer>
+<footer><span>DigiVision 工业 AI 视觉检测平台</span><a href="#">返回顶部 ↑</a></footer>
 <dialog id="comparison" aria-labelledby="compare-heading">
   <button class="dismiss" aria-label="关闭检测体验">×</button>
   <div class="lab">
@@ -409,7 +398,6 @@ article a:hover::after {transform:translateX(5px)}
     </div>
   </div>
 </dialog>
-<script src="glow.js"></script>
 <script src="products.js"></script>
 <script src="resources.js?v=3"></script>
 <script src="experience.js"></script>
