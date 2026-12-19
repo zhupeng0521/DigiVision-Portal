@@ -92,17 +92,17 @@ article a[href^="https"]::after {content:'↗'}
 #systems .cta {font-size:.94em;text-align:center;line-height:1.5;max-width:100%;overflow-wrap:anywhere}
 #systems span {color:var(--muted);font-size:.94em}
 #systems span+span {border-left:1px solid #ffffff36;padding-left:14px}
-#systems a:not(.cta),#release-history a {display:inline-flex;align-items:center;min-height:44px}
-#release-history {font-size:max(15px,.94em);overflow-wrap:anywhere}
-#release-history details {margin-top:8px}
-#release-history summary {min-height:44px;color:var(--link)}
-#release-history ol {margin:6px 0 0;padding:0;list-style:none}
-#release-history li {border-top:1px solid var(--line);padding:18px 0 8px}
-#release-history strong {color:var(--ink);font-size:1.1em;font-weight:600}
-#release-history time {color:var(--muted);font-size:.94em}
-#release-history p {white-space:pre-line;margin:6px 0 2px}
-#release-history .row {gap:0 20px}
-#release-history button {margin-top:8px}
+#systems a:not(.cta),#panel .version-history a,.archive-link {display:inline-flex;align-items:center;max-width:100%;min-height:44px;overflow-wrap:anywhere}
+#panel .version-history {font-size:max(15px,.94em);overflow-wrap:anywhere}
+#panel .version-history details {margin-top:8px}
+#panel .version-history summary {min-height:44px;color:var(--link)}
+#panel .version-history ol {margin:6px 0 0;padding:0;list-style:none}
+#panel .version-history li {border-top:1px solid var(--line);padding:18px 0 8px}
+#panel .version-history strong {color:var(--ink);font-size:1.1em;font-weight:600}
+#panel .version-history time {color:var(--muted);font-size:.94em}
+#panel .version-history p {white-space:pre-line;margin:6px 0 2px}
+#panel .version-history .row {gap:0 20px}
+#panel .version-history button {margin-top:8px}
 #panel .split-download {flex-basis:100%;width:100%;min-width:0;overflow-wrap:anywhere}
 #panel .split-download .row {gap:0 18px}
 #panel .split-download strong {color:var(--ink);font-size:1em}
@@ -119,6 +119,7 @@ article a[href^="https"]::after {content:'↗'}
 }
 #examples a:hover {background:#1c2330;border-color:#6c98dc;text-decoration:none}
 #ocr:target {border-color:#86b1f7;box-shadow:0 0 0 2px #629fff1c}
+#examples b {font-weight:500;overflow-wrap:anywhere}
 #examples strong {color:var(--ink);font-size:1.15em;font-weight:600}
 #examples span {font-size:max(15px,.94em);color:var(--body);margin:6px 0 18px;flex:1}
 details {margin-top:18px;color:var(--body)}
@@ -231,7 +232,7 @@ body:has(dialog[open]) {overflow:hidden}
   #systems .split-download {flex-basis:auto}
   #panel .split-download strong {width:100%}
   #systems .cta {width:100%;padding-inline:10px}
-  #release-history .row {gap:0 14px}
+  #panel .version-history .row {gap:0 14px}
   #examples a {padding:18px}
   #panel hr {margin:24px 0}
 }
@@ -433,7 +434,7 @@ article a:hover::after {transform:translateX(5px)}
   </div>
 </dialog>
 <script src="products.js?v=8"></script>
-<script src="resources.js?v=5"></script>
+<script src="resources.js?v=6"></script>
 <script src="experience.js?v=7"></script>
 </body>
 </html>
