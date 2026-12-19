@@ -115,28 +115,27 @@ footer {gap:16px;justify-content:space-between;padding:22px 0;border-top:1px sol
 .product-tabs button {font-size:clamp(18px,1.35vw,21px);padding:0 0 15px;color:var(--muted);background:none;border-radius:0;position:relative}
 .product-tabs button:hover,.product-tabs button[aria-pressed="true"] {color:var(--link);background:none}
 .product-tabs button[aria-pressed="true"]:after {content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--accent)}
-.showcase {margin-top:40px;display:grid;align-items:start;grid-template-columns:minmax(0,36fr) minmax(0,64fr);gap:clamp(26px,4vw,72px)}
+.showcase {margin-top:40px;display:grid;align-items:center;grid-template-columns:minmax(0,35fr) minmax(0,65fr);gap:clamp(26px,4vw,72px)}
 .role {font-size:clamp(14px,1vw,16px);color:var(--muted)}
-.product-heading {margin:6px 0 22px;font-size:clamp(22px,1.85vw,30px)}
+.product-heading {margin:6px 0 26px;font-size:clamp(22px,1.85vw,30px)}
 .steps {display:flex;flex-direction:column}
 .steps button {
-  display:block;background:transparent;border-radius:0;padding:13px 0 13px 20px;
-  text-align:left;color:var(--muted);border-left:2px solid #242932;font-size:inherit;
+  justify-content:space-between;background:transparent;border-radius:0;padding:16px 18px;
+  color:var(--body);border-left:2px solid #ffffff25;font-size:clamp(17px,1.27vw,20px);
 }
+.steps button::after {content:"";width:7px;height:7px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);opacity:.55}
 .steps button[aria-pressed=true] {background:linear-gradient(90deg,#568bde21,transparent);border-left-color:var(--link);color:var(--link)}
-.steps button:hover {color:var(--ink)}
-.steps span {display:block;font-size:clamp(15px,1.05vw,17px);line-height:1.65;color:var(--body);font-weight:400;margin-top:4px}
+.steps button[aria-pressed=true]::after {opacity:1}
+.steps button:hover {color:var(--ink);background-color:#ffffff09}
 .product-action {display:inline-flex;align-items:center;min-height:44px;margin-top:18px}
-.media {margin:0;position:sticky;top:calc(var(--nav-height) + 20px)}
-.media-view {display:grid;place-items:center;aspect-ratio:1.6;background:#0c0d10;box-shadow:0 0 0 1px #ffffff2b;overflow:hidden;border-radius:12px}
-.media-view img,.media-view video {width:100%;height:100%;max-height:100%;min-height:0;object-fit:contain;display:block}
-.media-view {grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
-.media-view img {cursor:zoom-in}
-.media-view {scroll-margin-top:14px}
+.media {margin:0;min-width:0}
+.media-view {display:grid;place-items:center;grid-template:minmax(0,1fr)/minmax(0,1fr);aspect-ratio:1.75;background:#0c0d10;box-shadow:0 0 0 1px #ffffff2b;overflow:hidden;border-radius:12px}
+.media-view img {width:100%;height:100%;min-height:0;min-width:0;object-fit:contain;display:block;cursor:zoom-in}
 .steps button:focus-visible {position:relative;z-index:1}
-figcaption {display:flex;align-items:center;justify-content:space-between;font-size:15px;min-height:52px;gap:8px;color:var(--muted)}
-.zoom {background:none;color:var(--link);padding:8px 0;font-size:15px}
-.zoom:hover {background:none;text-decoration:underline}
+figcaption {display:flex;align-items:center;gap:8px 18px;margin-top:8px;font-size:clamp(15px,1.14vw,18px);line-height:1.6;color:#d4d8e0}
+.caption {flex:1;text-wrap:balance}
+figcaption button {background:none;color:var(--link);padding:6px 0;font-size:15px;white-space:nowrap}
+figcaption button:hover {background:none;text-decoration:underline;text-underline-offset:.25em}
 dialog {margin:auto;padding:0;background:#101114;max-width:96vw;max-height:95dvh;border:1px solid #ffffff3b;border-radius:12px}
 dialog::backdrop {background:#000d;backdrop-filter:blur(10px)}
 dialog img {display:block;max-width:94vw;max-height:82dvh;object-fit:contain}
@@ -145,19 +144,25 @@ body:has(dialog[open]) {overflow:hidden}
 @media(max-width:460px) {footer {flex-direction:column;align-items:start;gap:2px}}
 @media(max-width:1010px) {
   .showcase {grid-template-columns:minmax(0,41fr) minmax(0,59fr);gap:24px}
+  .steps button {padding:12px 14px}
+  figcaption {flex-wrap:wrap;gap:0 16px}
+  figcaption:has(.swap:not([hidden])) .caption {flex-basis:100%}
+  .swap {margin-right:auto}
 }
 @media(max-width:760px) {
   .product-tabs {gap:0;justify-content:space-between}
   .product-tabs button {font-size:clamp(15px,4.2vw,18px);padding-bottom:10px}
-  .showcase {display:flex;flex-direction:column;gap:0;margin-top:24px}
+  .showcase {display:flex;flex-direction:column;align-items:flex-start;gap:0;margin-top:24px}
   .description {display:contents}
-  .media {order:3;width:100%;position:static}
+  .media {order:4;width:100%}
   .role {order:1}
-  .product-heading {order:2;font-size:21px;margin:5px 0 20px}
-  .steps {order:4;width:100%}
-  .product-action {order:5}
-  figcaption,.zoom {font-size:14px}
-  .steps button {padding:10px 0 10px 14px}
+  .product-heading {order:2;font-size:clamp(18px,5.3vw,22px);margin:5px 0 16px}
+  .steps {order:3;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#111216;border-radius:10px;padding:3px;margin-bottom:16px}
+  .steps button,.steps button[aria-pressed=true] {border:0;border-radius:8px;justify-content:center;font-size:clamp(14px,3.85vw,16px);padding:6px 0}
+  .steps button[aria-pressed=true] {background:#25344b;color:#bfd9ff}
+  .steps button::after {display:none}
+  .product-action {order:5;margin-top:6px}
+  figcaption button {font-size:14px}
 }
 
 @media (max-width:1080px) {
@@ -255,7 +260,6 @@ article a:hover::after {transform:translateX(5px)}
 .comparison-photo:focus-within {outline:2px solid var(--link);outline-offset:4px}
 .lab-options {display:flex;justify-content:space-between;gap:4px;margin-top:14px}
 .lab-options button {font-size:15px;margin:0;flex:1;padding:7px 5px}
-#comparison .hint {font-size:14px;color:var(--muted);margin-top:14px}
 @media(max-width:1010px) and (min-width:761px) {
   .detail-view {aspect-ratio:1.55}
   .detail-note {padding:20px 10px 9px;font-size:13px}
@@ -286,7 +290,7 @@ article a:hover::after {transform:translateX(5px)}
   .pin[aria-expanded=false] span:after {animation:swell 3.7s 1s infinite}
   .grid article:nth-child(2) .pin span:after {animation-delay:2.05s}
   .grid article:nth-child(3) .pin span:after {animation-delay:3.1s}
-  .media-view img,.media-view video {animation:frameIn .45s ease-out}
+  .media-view img {animation:frameIn .35s ease-out}
   .steps button[aria-pressed=true] {animation:frameIn .32s ease-out}
   .product-tabs button[aria-pressed=true]:after {animation:frameIn .36s ease}
 }
@@ -358,7 +362,11 @@ article a:hover::after {transform:translateX(5px)}
       </div>
       <figure class="media">
         <div class="media-view"></div>
-        <figcaption><span class="caption" aria-live="polite"></span><button class="zoom">放大查看 ⤢</button></figcaption>
+        <figcaption>
+          <span class="caption" aria-live="polite"></span>
+          <button class="swap" hidden></button>
+          <button class="zoom" aria-haspopup="dialog">放大查看 ⤢</button>
+        </figcaption>
       </figure>
     </div>
     <dialog aria-label="查看产品界面"><button>关闭 ×</button><img alt=""></dialog>
@@ -393,13 +401,12 @@ article a:hover::after {transform:translateX(5px)}
       <div class="eyebrow">实拍样本对照</div>
       <h2 id="compare-heading">能看出污渍在哪吗？</h2>
       <p>左右拖动分隔线，看工件右上方。左侧是合格样本，右侧红框标出了异常样本上的污渍。</p>
-      <p class="hint">两张画面均截自现场检测视频。</p>
-      <button class="cta" id="watch">观看现场检测 <span aria-hidden="true">▷</span></button>
+      <a class="cta" href="#inspection-product">查看现场检测 <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </dialog>
-<script src="products.js"></script>
+<script src="products.js?v=7"></script>
 <script src="resources.js?v=3"></script>
-<script src="experience.js"></script>
+<script src="experience.js?v=7"></script>
 </body>
 </html>

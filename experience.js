@@ -98,14 +98,7 @@
   compare.addEventListener('close',()=>{
     if (location.hash === '#demo') history.replaceState(null,'',location.pathname + location.search);
   });
-  compare.onclick=e=>{if(e.target===compare||e.target.closest('.dismiss'))compare.close()};
-  q('#watch').onclick=()=>{
-    compare.close();
-    document.querySelector('[data-product="inspection"]').click();
-    document.querySelector('.steps button').click();
-    const video=q('.media-view video');
-    video.scrollIntoView({block:'center',behavior:'instant'});
-    video.focus({preventScroll:true});
-    video.play().catch(()=>{});
+  compare.onclick=e=>{
+    if(e.target===compare || e.target.closest('.dismiss,a[href="#inspection-product"]')) compare.close();
   };
 })();
