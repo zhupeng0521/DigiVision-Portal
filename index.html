@@ -1,46 +1,235 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DigiVision 平台 | 鼎捷数智</title><link rel="icon" href="d.svg">
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DigiVision 平台 | 鼎捷数智</title>
+<meta name="description" content="了解 DigiVision 如何检查装配缺件、识别工件批号、核对操作顺序。查看平台端、视觉检测应用和智能工位应用，下载演示场景包。">
+<link rel="icon" href="d.svg">
 <style>
-*{box-sizing:border-box}html{scroll-padding-top:90px}body{margin:0;color:#152344;font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}a{text-decoration:none;color:inherit}header{position:sticky;top:0;background:#fffffff5;z-index:2;border-bottom:1px solid #e5eaf4}nav,main,section,footer{width:min(1160px,90%);margin:auto}nav,nav a,.row,footer{display:flex;align-items:center;gap:28px}nav{height:76px}nav a{min-height:44px;font-size:15px}nav a:first-child{margin-right:auto;font-size:21px;font-weight:700;gap:9px}nav img{width:34px}nav a:hover,article a,small,b{color:#3455d8}button,.cta{cursor:pointer;border:none;font:inherit;padding:10px 20px;border-radius:7px;display:inline-block}button{color:#384968;background:#edf1fa}button[aria-pressed=true],.cta,.cta:hover{background:linear-gradient(110deg,#255dec,#6345dc);color:white}button:hover,.cta:hover{filter:brightness(.92)}.hero{background:radial-gradient(ellipse at 80% 80%,#d2dcff,transparent 56%),linear-gradient(115deg,#f7fbff,#ebefff);overflow:hidden}main{display:grid;grid-template-columns:46% 54%;align-items:center;padding:92px 0}h1,h2,h3,p{margin:0}h1{font-size:clamp(38px,4.3vw,66px);line-height:1.23;letter-spacing:-2px;margin:18px 0}h1 span{color:#3854df}p{color:#50617d;margin:12px 0 26px}main p{max-width:420px;font-size:18px}small{letter-spacing:2px;font-weight:650}article img{display:block;width:100%;border-radius:9px}section{padding:76px 0}h2{font-size:36px;margin:4px 0 28px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}article{padding:26px;border:1px solid #dfe6f4;border-radius:14px;background:white;display:flex;flex-direction:column}article a{margin-top:auto;padding:9px 0}h3{font-size:23px;margin-top:12px}article img{aspect-ratio:2;object-fit:cover}.soft{background:#f5f8fe}.row{flex-wrap:wrap;gap:10px}#panel{margin-top:24px;padding:30px;background:#f5f8fe;border-radius:14px}footer{justify-content:space-between;padding:28px 0;border-top:1px solid #e5eaf4;font-size:14px}details{margin-top:20px}summary{cursor:pointer;padding:10px 0}
-@media(max-width:850px){main,.grid{grid-template-columns:1fr}main{padding:44px 0;gap:36px}figure{transform:none}nav{gap:14px;flex-wrap:wrap;height:auto;padding:8px 0;row-gap:0}nav a:first-child{width:100%}nav .cta{display:none}html{scroll-padding-top:108px}section{padding:44px 0}h2{font-size:30px}article,#panel{padding:18px}button{padding:10px 14px}main p{font-size:16px}}
-hr{border:0;border-top:1px solid #dae2f3;margin:28px 0}#examples>*{display:block;padding:10px 0}#examples a{color:#3455d8}#systems span{padding:10px;background:white;border-radius:7px}nav a:first-child{font-size:19px}
-body,.hero{background:#000;color:#f5f5f7}header{background:#000e;border-color:#ffffff22;backdrop-filter:blur(18px)}
-.hero{background:linear-gradient(0deg,#000,transparent 13%),url(hero.png) center/cover no-repeat}
-main{min-height:clamp(530px,43vw,810px)}h1 span,b{color:inherit}
-p{color:#b0b0b7}small,article a,#examples a,nav a:not(.cta):hover{color:#4ea1ff}
-button,.cta{border-radius:32px;background:#202027;color:white}
-button[aria-pressed=true],.cta,.cta:hover{background:#006edc}
-article,#panel,#systems span{background:#101013;border-color:#ffffff1c}
-.soft{background:#070709}.soft article{background:transparent;border:0;padding:0}
-.soft img{margin-bottom:16px}footer,hr{border-color:#ffffff24}nav{height:68px}
-@media(max-width:850px){nav{height:auto}main{padding-bottom:74vw;min-height:0}.hero{background:linear-gradient(#000 0%,transparent 20%) bottom/100% 74vw no-repeat,url(hero.png) right bottom/auto 74vw no-repeat}nav a:first-child{font-size:18px}.soft .grid{gap:40px}#filters button{font-size:14px;padding:10px 12px}}
-
-nav,main,section,footer{width:min(1440px,88%)}
-main p{max-width:30em;line-height:1.9}main .row{gap:24px}
-h1{font-size:clamp(36px,4.5vw,82px);line-height:1.28}
-h1 span{color:#c2d8f4}h2{font-size:clamp(26px,3vw,46px);line-height:1.35;margin:12px 0 40px}
-section{padding:clamp(52px,6vw,106px) 0}
-.grid{gap:32px}.soft img{filter:saturate(.7);margin-bottom:22px}
-#products article{border:0;border-top:1px solid #333;border-radius:0;background:none;display:grid;grid-template-columns:18% 23% 40% 19%;align-items:center;padding:32px 0}
-#products article>*{margin:0}#products b{font-size:14px;color:#a6a6ac;font-weight:500}
-#products article a{text-align:right}#products h3{font-size:clamp(20px,2vw,30px)}
-#resources{border-top:1px solid #333}#panel{padding:clamp(20px,4vw,48px)}
-#panel h3{margin:0}#panel hr{margin:36px 0}
-#examples{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-#examples a{background:#1b1c21;padding:22px;border-radius:12px}
-#examples strong,#examples span{display:block;color:white}#examples span{font-size:14px;color:#bbb;margin:6px 0 16px}
-a:hover{color:#86c6ff}#examples a:hover{background:#222630}
-@media(max-width:850px){#products article,#examples{grid-template-columns:1fr;gap:10px}#products article a{text-align:left}main .row{gap:14px;font-size:14px}nav,main,section,footer{width:90%}nav{column-gap:18px}#filters{gap:5px}#filters button{padding:10px 9px}main p{max-width:100%}}
+:root {
+  color-scheme:light;
+  --ink:#11223c;
+  --body:#465a74;
+  --muted:#566980;
+  --link:#1359bb;
+  --blue:#1265d5;
+  --line:#d9e3ed;
+  --radius:14px;
+  --nav-height:72px;
+  --wrap:min(1440px,88%);
+  --space:clamp(60px,6vw,100px);
+}
+* {box-sizing:border-box}
+html {scroll-padding-top:calc(var(--nav-height) + 1px)}
+body {margin:0;background:#fff;color:var(--ink);font:clamp(16px,1.2vw,18px)/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p {margin:0}
+h1,h2,h3 {font-weight:650;line-height:1.35;text-wrap:balance}
+h1 {font-size:clamp(40px,4.55vw,76px);line-height:1.25;letter-spacing:-.035em;margin:18px 0 22px}
+h1 span {display:block}
+h2 {font-size:clamp(28px,2.9vw,44px);margin:10px 0 clamp(26px,2.65vw,42px);letter-spacing:-.02em}
+h3 {font-size:clamp(22px,1.75vw,27px)}
+p {color:var(--body);text-wrap:pretty}
+a {text-decoration:none;color:var(--link)}
+a,button,summary {transition:background-color .18s,color .18s;cursor:pointer}
+a:hover {color:#073c91;text-decoration:underline;text-underline-offset:.25em}
+:focus-visible {outline:3px solid #86c5ff;outline-offset:4px}
+nav,.intro,section,footer {width:var(--wrap);margin:auto}
+section {padding:var(--space) 0}
+header {position:sticky;top:0;z-index:5;background:#081a32f7;border-bottom:1px solid #ffffff21;backdrop-filter:blur(18px)}
+nav,nav a,footer,.row {display:flex;align-items:center}
+nav {gap:clamp(24px,2.4vw,40px);min-height:var(--nav-height);font-size:16px}
+nav a {min-height:44px;color:#f6f9ff}
+nav a:hover {color:#91d4ff;text-decoration:none}
+.brand {margin-right:auto;gap:10px;font-size:20px;font-weight:650}
+.brand img {width:34px;height:34px}
+.brand span {font-size:.95em;border-left:1px solid #ffffff45;padding-left:13px;line-height:1.15}
+.row {gap:12px;flex-wrap:wrap}
+button,.cta {display:inline-flex;align-items:center;justify-content:center;gap:12px;font:inherit;font-weight:500;min-height:46px;padding:9px 21px;border-radius:30px;background:#e3edfa;border:none;color:#1f436d}
+button:hover {background:#d2e2f8}
+button[aria-pressed="true"],.cta {background:var(--blue);color:white}
+.cta:hover {background:#0756c2;color:white;text-decoration:none}
+nav .cta {font-size:15px;min-height:44px;padding:8px 19px}
+.hero {
+  --ink:#f7faff;
+  --body:#d3e1f1;
+  --link:#91d8ff;
+  color:var(--ink);
+  background:
+    radial-gradient(ellipse at 69% 35%,#16657942,transparent 33%),
+    linear-gradient(112deg,#102750 0%,#123562 27%,#0a1c37 50%,#031021 74%,#051527),
+    url(hero.png) center/cover no-repeat;
+  background-blend-mode:screen,screen,normal;
+}
+.intro h1 span {color:#b6dcff}
+.intro .row a:last-child:hover {color:#dcf4ff}
+.intro {min-height:clamp(510px,43vw,820px);padding:clamp(70px,6vw,110px) 0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.intro p {font-size:clamp(17px,1.35vw,21px);max-width:min(48%,26em);line-height:1.75}
+.intro .row {margin-top:32px;gap:26px}
+.intro .row a:last-child {padding:9px 0}
+.eyebrow {color:var(--link);font-size:clamp(14px,1vw,16px);font-weight:600;line-height:1.5;letter-spacing:.08em}
+.eyebrow span {font-size:.85em;letter-spacing:.14em;margin-left:14px}
+.soft {background:linear-gradient(115deg,#eff5fd 5%,#f6f9ff 52%,#ebf6f9)}
+.grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,2.2vw,36px)}
+.grid article {display:flex;flex-direction:column}
+.grid img {display:block;width:100%;height:auto;aspect-ratio:2;object-fit:cover;border-radius:var(--radius);margin-bottom:24px}
+.grid p {margin:12px 0 16px;flex:1}
+article a,footer a {display:inline-flex;align-items:center;gap:.55em;align-self:flex-start;min-height:44px;font-weight:500}
+article a::after {content:'→';font-family:system-ui}
+article a[href^="https"]::after {content:'↗'}
+#products article {display:grid;grid-template-columns:1fr 1.65fr auto;gap:clamp(28px,5vw,90px);align-items:center;padding:30px 0;border-top:1px solid var(--line)}
+#products h3 {margin-top:5px}
+.role {font-size:clamp(14px,1vw,16px);color:var(--muted)}
+#products a {align-self:center;justify-self:end;min-width:9em;justify-content:flex-end}
+#resources {border-top:1px solid var(--line)}
+#panel {margin-top:24px;background:linear-gradient(125deg,#edf4fe,#f3f8fc);border:1px solid #dbe7f7;padding:clamp(20px,3.2vw,48px);border-radius:18px}
+#panel p {margin:10px 0 20px}
+#panel hr {border:0;border-top:1px solid var(--line);margin:32px 0}
+#systems span {color:var(--muted);font-size:.94em}
+#systems span+span {border-left:1px solid #c5d5e2;padding-left:14px}
+#examples {display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+#examples a {padding:24px;border-radius:var(--radius);background:white;border:1px solid #dbe5f3;display:flex;flex-direction:column;align-items:flex-start}
+#examples a:hover {background:#f9fcff;border-color:#9dbce5;text-decoration:none}
+#ocr:target {border-color:#6297db;box-shadow:0 0 0 2px #2372d31c}
+#examples strong {color:var(--ink);font-size:1.15em;font-weight:600}
+#examples span {font-size:max(15px,.94em);color:var(--body);margin:6px 0 18px;flex:1}
+details {margin-top:18px;color:var(--body)}
+summary {padding:10px 0;color:var(--ink);font-weight:500}
+footer {justify-content:space-between;padding:22px 0;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+@media (max-width:1080px) {
+  :root {--wrap:91%}
+  nav {gap:20px}.brand {font-size:18px}
+  #products article {grid-template-columns:.85fr 1.7fr auto;gap:20px}
+  .grid img {margin-bottom:18px}
+  .intro p {max-width:46%}
+}
+@media (max-width:920px) {
+  nav .cta {display:none}
+  .hero {background-position:center,center,56% center}
+  .intro {min-height:460px;padding:54px 0}
+  .intro .row {gap:16px;font-size:15px}
+  .intro p {max-width:48%}
+  .grid h3 {font-size:21px}
+  #products article {grid-template-columns:1fr 2fr}
+  #products a {grid-column:2;justify-self:start;justify-content:flex-start}
+  #systems span+span {border:none;padding:0}
+}
+@media (max-width:760px) {
+  :root {--wrap:89%;--space:52px;--nav-height:100px}
+  nav {flex-wrap:wrap;gap:0 24px;padding:6px 0;font-size:15px}
+  .brand {width:100%}.brand img {width:30px;height:30px}
+  .hero {
+    background:
+      linear-gradient(145deg,#143964 0%,#102a51 45%,#071528 75%,#0c2338),
+      linear-gradient(#000,transparent 22%) bottom/100% min(74vw,410px) no-repeat,
+      url(hero.png) right bottom/auto min(74vw,410px) no-repeat #000;
+    background-blend-mode:screen,normal,normal;
+  }
+  .intro {min-height:0;padding:46px 0 min(74vw,410px)}
+  .intro p {max-width:28em;font-size:16px}
+  .intro .row {gap:10px 20px;margin:23px 0 10px}
+  h1 {font-size:clamp(34px,9.6vw,52px);margin:12px 0 15px}
+  .cta {padding:8px 16px;gap:7px}
+  h2 {font-size:clamp(23px,6.5vw,32px);line-height:1.4}
+  .grid,#examples {grid-template-columns:1fr}
+  .grid {gap:38px}.grid h3 {font-size:22px}
+  .grid p {margin:8px 0 4px}
+  #products article {grid-template-columns:1fr;gap:8px;padding:22px 0}
+  #products a {grid-column:1}
+  #filters {display:grid;grid-template-columns:auto 1fr 1fr;gap:6px}
+  #filters button {padding:8px clamp(6px,2.8vw,20px);font-size:clamp(14px,3.7vw,16px)}
+  #panel {margin-top:16px}
+  #systems {align-items:flex-start;flex-direction:column;gap:6px}
+  #examples a {padding:18px}
+  #panel hr {margin:24px 0}
+}
+@media (max-width:365px) {
+  #filters button {padding:6px 4px}
+  .intro .row {gap:8px;font-size:14px}
+  .intro .cta {padding:8px 12px}
+}
+@media (prefers-reduced-motion:reduce) {* {transition:none}}
 </style>
-<header><nav><a href="#"><img src="d.svg" alt="">鼎捷数智 <b>DigiVision 平台</b></a><a href="#solutions">解决方案</a><a href="#products">产品中心</a><a href="#resources">资源中心</a><a class="cta" href="#packs">下载场景包 ↓</a></nav></header>
-<div class="hero"><main><div><small>DIGIVISION　/　工业视觉平台</small><h1>检查每一件产品<br><span>核对每一道工序</span></h1><p>零件有没有漏装？印字对不对？操作顺序有没有错？用工位相机发现异常，让现场人员及时核对和纠正。</p><div class="row"><a class="cta" href="#solutions">查看解决方案　→</a><a href="#packs">体验演示项目 ↘</a></div></div></main></div>
-<div class="soft"><section id="solutions"><small>解决方案　/　SOLUTIONS</small><h2>产线上，哪些问题可以用视觉检查？</h2><div class="grid">
-<article><img src="assembly.webp" alt="装配件"><h3>零件有没有装齐？</h3><p>装配完成后，相机拍下工件。系统逐一检查关键位置，标出疑似缺件的区域，方便质检员对照原图复核。</p><a href="#inspect">查看视觉检测应用 →</a></article>
-<article><img src="marking.webp" alt="零件表面字符"><h3>工件上的字能读准吗？</h3><p>用反光、浅印等不同条件下的照片测试字符识别。对照标注结果，找出容易读错的字符，再调整检测方案。</p><a href="#packs">下载字符识别示例 →</a></article>
-<article><img src="workbench.webp" alt="装配操作工位"><h3>操作有没有漏步骤？</h3><p>按作业标准设置取料、装配等检查点。发现漏做或顺序不对时，在工位提醒操作员及时纠正。</p><a href="https://ph1bo.github.io/DigiSOP-Releases/#workbench-title">在线体验工序防错 ↗</a></article></div></section></div>
-<section id="products"><small>产品中心　/　PRODUCTS</small><h2>从验证方案到现场使用</h2>
-<article><b>01　视觉工程师</b><h3>平台端</h3><p>用现场照片标出缺陷，训练并对比模型。上线前先看哪些问题没检出、哪些合格品被误判。</p><a href="#packs">获取平台端与场景包 →</a></article>
-<article><b>02　质检人员</b><h3>视觉检测应用</h3><p>在产线工位连接相机，运行检测方案。按件查看检测结果，复核异常位置和现场照片。</p><a href="#inspect">查看可用版本 →</a></article>
-<article><b>03　工艺工程师</b><h3>智能工位应用</h3><p>把标准作业拆成可检查的动作，为每一步设置检查区域和顺序，让操作员当场看到遗漏的步骤。</p><a href="#sop">获取智能工位应用 →</a></article></section>
-<section id="resources"><small>资源中心　/　RESOURCES</small><h2>下载应用与演示场景包</h2><div class="row" id="filters"><button data-key="packs">平台端</button><button data-key="inspect">视觉检测应用</button><button data-key="sop">智能工位应用</button></div><div id="panel" aria-live="polite"></div></section>
+</head>
+<body>
+<header>
+  <nav aria-label="主导航">
+    <a class="brand" href="#"><img src="d.svg" alt="">鼎捷数智<span>DigiVision 平台</span></a>
+    <a href="#solutions">解决方案</a>
+    <a href="#products">产品中心</a>
+    <a href="#resources">资源中心</a>
+    <a class="cta" href="#examples">下载场景包 ↓</a>
+  </nav>
+</header>
+<main>
+  <div class="hero">
+    <div class="intro">
+      <div class="eyebrow">DIGIVISION　/　工业视觉平台</div>
+      <h1>检查每一件产品<span>核对每一道工序</span></h1>
+      <p>工位相机检查装配、读取批号、核对操作顺序。现场人员可对照画面复核异常。</p>
+      <div class="row">
+        <a class="cta" href="#solutions">查看解决方案 <span aria-hidden="true">→</span></a>
+        <a href="#examples">下载演示场景包 ↓</a>
+      </div>
+    </div>
+  </div>
+  <div class="soft">
+    <section id="solutions">
+      <div class="eyebrow">解决方案<span lang="en">SOLUTIONS</span></div>
+      <h2>电子装配中的三类视觉检查</h2>
+      <div class="grid">
+        <article>
+          <img src="assembly-v3.webp" width="1774" height="887" alt="散热器安装在电路板上，四角有固定螺钉">
+          <h3>装配缺件检查</h3>
+          <p>检查散热器和固定螺钉是否装齐。若发现疑似缺件，系统会标出位置，方便质检员复核。</p>
+          <a href="#inspection-product">了解视觉检测应用</a>
+        </article>
+        <article>
+          <img src="marking-v3.webp" width="1774" height="887" alt="电路板表面印有批号 A7K-032">
+          <h3>批号字符识别</h3>
+          <p>识别电路板上印刷的批号。对照已知批号，检查反光或浅印是否导致字符误读。</p>
+          <a href="#ocr">查看字符识别场景包</a>
+        </article>
+        <article>
+          <img src="workbench-v3.webp" width="1774" height="887" alt="操作员戴着防静电手套将电路板放入金属底壳">
+          <h3>装配工序防错</h3>
+          <p>核对放入电路板、安装螺钉和合盖的顺序。若跳过或颠倒步骤，系统会提醒操作员及时纠正。</p>
+          <a href="https://ph1bo.github.io/DigiSOP-Releases/#workbench-title">在线体验工序防错</a>
+        </article>
+      </div>
+    </section>
+  </div>
+  <section id="products">
+    <div class="eyebrow">产品中心<span lang="en">PRODUCTS</span></div>
+    <h2>按工作任务选择产品</h2>
+    <article>
+      <div><div class="role">视觉工程师</div><h3>平台端</h3></div>
+      <p>在现场照片上标注缺陷，训练并对比检测模型。上线前，找出容易漏检的缺陷和容易误判的合格品。</p>
+      <a href="#packs">查看平台端资源</a>
+    </article>
+    <article id="inspection-product">
+      <div><div class="role">质检人员</div><h3>视觉检测应用</h3></div>
+      <p>在工位上连接相机，运行检测方案。逐件查看检测结果，对照现场照片复核疑似缺件的位置。</p>
+      <a href="#inspect">查看应用版本</a>
+    </article>
+    <article>
+      <div><div class="role">工艺工程师</div><h3>智能工位应用</h3></div>
+      <p>按作业标准设置每个步骤的检查区域和先后顺序。操作员可根据工位提示补做遗漏的步骤。</p>
+      <a href="#sop">下载智能工位应用</a>
+    </article>
+  </section>
+  <section id="resources">
+    <div class="eyebrow">资源中心<span lang="en">RESOURCES</span></div>
+    <h2>下载应用与演示场景包</h2>
+    <div class="row" id="filters" role="group" aria-label="按产品查看资源">
+      <button data-key="packs">平台端</button>
+      <button data-key="inspect">视觉检测应用</button>
+      <button data-key="sop">智能工位应用</button>
+    </div>
+    <div id="panel" aria-live="polite"></div>
+  </section>
+</main>
 <footer>DigiVision 平台<a href="#">返回顶部 ↑</a></footer>
-<script src="resources.js?v=2"></script></html>
+<script src="resources.js?v=3"></script>
+</body>
+</html>
