@@ -1,6 +1,20 @@
 {
   "versions": [
     {
+      "path": "versions/platform/macos-arm64/v1.2.3.1002/README.md",
+      "tag": "v1.2.3.1002-macos-arm64",
+      "published": "2026-12-19T15:41:45Z",
+      "notes": "适用于搭载 Apple 芯片的 Mac。\n\n- 优化启动页的字号和间距，更容易看清启动提示和进度。\n- 登录表单居中显示，尚未配置云登录的设备也能看到本机登录入口。\n- 本机工作区与云端账号分开管理。\n\n下载后打开 DMG，将 DigiVision 拖入「应用程序」。场景包可在官网资源中心单独下载。",
+      "downloads": [
+        {
+          "name": "DigiVision-Platform-1.2.3.1002-macos-arm64.dmg",
+          "url": "https://github.com/zhupeng0521/DigiVision-Portal/releases/download/v1.2.3.1002-macos-arm64/DigiVision-Platform-1.2.3.1002-macos-arm64.dmg"
+        }
+      ],
+      "sha": "7bc9eaf76db344779b47c87b023f7a893569ff6d",
+      "sha256": "4545d87ecbdd8bddc10350879e3478a15baf7290335900969ee957c24326448e"
+    },
+    {
       "path": "versions/scenarios/classification/v1.0.0/README.md",
       "tag": "scenarios-v1",
       "published": "2026-12-19T13:12:48Z",
