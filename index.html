@@ -88,8 +88,29 @@ article a[href^="https"]::after {content:'↗'}
 }
 #panel p {margin:10px 0 20px}
 #panel hr {border:0;border-top:1px solid var(--line);margin:32px 0}
+#systems {min-height:46px}
+#systems .cta {font-size:.94em;text-align:center;line-height:1.5;max-width:100%;overflow-wrap:anywhere}
 #systems span {color:var(--muted);font-size:.94em}
 #systems span+span {border-left:1px solid #ffffff36;padding-left:14px}
+#systems a:not(.cta),#release-history a {display:inline-flex;align-items:center;min-height:44px}
+#release-history {font-size:max(15px,.94em);overflow-wrap:anywhere}
+#release-history details {margin-top:8px}
+#release-history summary {min-height:44px;color:var(--link)}
+#release-history ol {margin:6px 0 0;padding:0;list-style:none}
+#release-history li {border-top:1px solid var(--line);padding:18px 0 8px}
+#release-history strong {color:var(--ink);font-size:1.1em;font-weight:600}
+#release-history time {color:var(--muted);font-size:.94em}
+#release-history p {white-space:pre-line;margin:6px 0 2px}
+#release-history .row {gap:0 20px}
+#release-history button {margin-top:8px}
+#panel .split-download {flex-basis:100%;width:100%;min-width:0;overflow-wrap:anywhere}
+#panel .split-download .row {gap:0 18px}
+#panel .split-download strong {color:var(--ink);font-size:1em}
+#panel .split-download details {margin:0;font-size:16px}
+#panel .split-download summary {color:var(--link);min-height:44px}
+#panel .split-download p {margin:6px 0 10px}
+#panel .split-download code {display:block;white-space:pre-wrap;user-select:all;padding:12px;color:var(--ink);background:#090a0c;border:1px solid var(--line);border-radius:8px;font-size:14px;line-height:1.65}
+#panel .split-download button {margin:8px 0}
 #examples {display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 #examples a {
   padding:24px;border-radius:var(--radius);border:1px solid rgb(var(--brass) / .19);
@@ -207,6 +228,10 @@ body:has(dialog[open]) {overflow:hidden}
   #filters button {padding:8px clamp(6px,2.8vw,20px);font-size:clamp(14px,3.7vw,16px)}
   #panel {margin-top:16px}
   #systems {align-items:flex-start;flex-direction:column;gap:6px}
+  #systems .split-download {flex-basis:auto}
+  #panel .split-download strong {width:100%}
+  #systems .cta {width:100%;padding-inline:10px}
+  #release-history .row {gap:0 14px}
   #examples a {padding:18px}
   #panel hr {margin:24px 0}
 }
@@ -408,7 +433,7 @@ article a:hover::after {transform:translateX(5px)}
   </div>
 </dialog>
 <script src="products.js?v=8"></script>
-<script src="resources.js?v=3"></script>
+<script src="resources.js?v=5"></script>
 <script src="experience.js?v=7"></script>
 </body>
 </html>
