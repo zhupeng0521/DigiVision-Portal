@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 0 33 33" fill="none" role="img" aria-labelledby="title">
+  <title id="title">鼎捷数智</title>
+  <defs>
+    <linearGradient id="digiwin-spectrum" x1="3" y1="1" x2="24" y2="29" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3730A3"/>
+      <stop offset="0.18" stop-color="#4F46E5"/>
+      <stop offset="0.36" stop-color="#7548EB"/>
+      <stop offset="0.57" stop-color="#3D76FF"/>
+      <stop offset="0.79" stop-color="#7C3AED"/>
+      <stop offset="1" stop-color="#AA78FF"/>
+    </linearGradient>
+    <radialGradient id="digiwin-reflection" cx="0" cy="31" r="29" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#78B2FF"/>
+      <stop offset="0.46" stop-color="#647CFF" stop-opacity="0.82"/>
+      <stop offset="1" stop-color="#9B6BFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="digiwin-dot" x1="5.1" y1="12" x2="5.1" y2="20" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6333C8"/>
+      <stop offset="0.42" stop-color="#9163EF"/>
+      <stop offset="1" stop-color="#73A8FF"/>
+    </linearGradient>
+  </defs>
+  <path d="M-0.39 0.04V1.42L0.59 3.4L1.88 4.65L3.54 5.48L4.95 5.7L16.75 5.74L19.24 6.4L21.01 7.34L22.92 8.99L24.35 10.92L25.25 13.04L25.64 16.11L25.25 18.81L24.05 21.37L21.96 23.78L20.38 24.88L18.38 25.75L16.34 26.19H4.76L3.47 26.41L1.77 27.29L0.52 28.54L-0.32 30.25L-0.5 31.74L17.31 31.78L19.51 31.34L21.96 30.47L24.23 29.19L25.93 27.88L27.91 25.82L29.5 23.41L30.86 19.99L31.31 17.58V14.29L30.4 10.48L28.77 7.23L27.18 5.22L24.87 3.11L22.87 1.86L20.94 0.99L17.54 0.11Z" fill="url(#digiwin-spectrum)"/>
+  <path d="M-0.39 0.04V1.42L0.59 3.4L1.88 4.65L3.54 5.48L4.95 5.7L16.75 5.74L19.24 6.4L21.01 7.34L22.92 8.99L24.35 10.92L25.25 13.04L25.64 16.11L25.25 18.81L24.05 21.37L21.96 23.78L20.38 24.88L18.38 25.75L16.34 26.19H4.76L3.47 26.41L1.77 27.29L0.52 28.54L-0.32 30.25L-0.5 31.74L17.31 31.78L19.51 31.34L21.96 30.47L24.23 29.19L25.93 27.88L27.91 25.82L29.5 23.41L30.86 19.99L31.31 17.58V14.29L30.4 10.48L28.77 7.23L27.18 5.22L24.87 3.11L22.87 1.86L20.94 0.99L17.54 0.11Z" fill="url(#digiwin-reflection)"/>
+  <path d="M4.45 11.95L2.63 12.89L1.72 14.03L1.27 15.52L1.43 17.21L1.95 18.19L3.13 19.33L4.61 19.95H6.13L7.67 19.29L8.85 18.02L9.48 16.11L9.3 14.9L8.8 13.76L7.44 12.45L6.26 11.95Z" fill="url(#digiwin-dot)"/>
+</svg>
