@@ -6,7 +6,7 @@ function show(key){
  buttons.forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.key===key));
  panel.innerHTML='<h3>'+names[key]+'</h3>';
  if(key==='sop'){
- panel.innerHTML+='<p>Windows 可选 CPU 或 CUDA 版本，macOS 适用于 Apple Silicon。</p><a class="cta" href="https://zhupeng0521.github.io/DigiSOP-Releases/#download">前往 Windows / macOS 下载区 ↗</a>';return;
+ panel.innerHTML+='<p>Windows 可选 CPU 或 CUDA 版本，macOS 适用于 Apple Silicon。</p><a class="cta" href="https://ph1bo.github.io/DigiSOP-Releases/#download">前往 Windows / macOS 下载区 ↗</a>';return;
  }
  panel.innerHTML+='<p>'+(key==='packs'?'先安装平台端，再选择下方场景包导入。':'在检测工位安装对应系统的客户端。')+'</p><div class="row" id="systems"></div>';
  for(const [title,pattern] of [['Windows x64',/windows-x64.*\.exe$/i],['macOS Apple Silicon',/macos-arm64.*\.dmg$/i]]){
@@ -19,9 +19,11 @@ function show(key){
  if(key==='packs'){
  panel.innerHTML+='<hr><h3>演示场景包</h3><p>Windows 和 macOS 共用同一份 ZIP 文件，无需解压。</p><div id="examples"></div><details open><summary>如何导入场景包？</summary>打开平台端，在系统设置中选择演示场景包，点击「导入场景包」，选择下载的 ZIP 文件。导入完成后，在当前工作区打开新建的演示项目。</details>';
  for(const [id,title] of [['classification','工件分类 · 实拍'],['ocr','工件分类与 OCR · 原项目']]){
- const asset=assets.find(a=>a.name==='DigiVision-'+id+'.zip');
- const el=document.createElement(asset?'a':'div');el.textContent=title+(asset?'　下载 ↓':'　'+statusText);
- if(asset)el.href=asset.browser_download_url;
+ const file='DigiVision-'+id+'.zip';
+ const asset=assets.find(a=>a.name===file)||{browser_download_url:'https://github.com/zhupeng0521/DigiVision-Portal/releases/download/scenarios-v1/'+file};
+ const el=document.createElement('a');
+ el.href=asset.browser_download_url;
+ el.innerHTML='<strong>'+title+'</strong><span>'+(id==='ocr'?'查看工件分类和字符识别的标注样本。':'从实拍照片了解如何区分不同工件。')+'</span>下载 ZIP ↓';
  document.querySelector('#examples').append(el);
  }
  }

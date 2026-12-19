@@ -13,17 +13,34 @@ article,#panel,#systems span{background:#101013;border-color:#ffffff1c}
 .soft{background:#070709}.soft article{background:transparent;border:0;padding:0}
 .soft img{margin-bottom:16px}footer,hr{border-color:#ffffff24}nav{height:68px}
 @media(max-width:850px){nav{height:auto}main{padding-bottom:74vw;min-height:0}.hero{background:linear-gradient(#000 0%,transparent 20%) bottom/100% 74vw no-repeat,url(hero.png) right bottom/auto 74vw no-repeat}nav a:first-child{font-size:18px}.soft .grid{gap:40px}#filters button{font-size:14px;padding:10px 12px}}
+
+nav,main,section,footer{width:min(1440px,88%)}
+main p{max-width:30em;line-height:1.9}main .row{gap:24px}
+h1{font-size:clamp(36px,4.5vw,82px);line-height:1.28}
+h1 span{color:#c2d8f4}h2{font-size:clamp(26px,3vw,46px);line-height:1.35;margin:12px 0 40px}
+section{padding:clamp(52px,6vw,106px) 0}
+.grid{gap:32px}.soft img{filter:saturate(.7);margin-bottom:22px}
+#products article{border:0;border-top:1px solid #333;border-radius:0;background:none;display:grid;grid-template-columns:18% 23% 40% 19%;align-items:center;padding:32px 0}
+#products article>*{margin:0}#products b{font-size:14px;color:#a6a6ac;font-weight:500}
+#products article a{text-align:right}#products h3{font-size:clamp(20px,2vw,30px)}
+#resources{border-top:1px solid #333}#panel{padding:clamp(20px,4vw,48px)}
+#panel h3{margin:0}#panel hr{margin:36px 0}
+#examples{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+#examples a{background:#1b1c21;padding:22px;border-radius:12px}
+#examples strong,#examples span{display:block;color:white}#examples span{font-size:14px;color:#bbb;margin:6px 0 16px}
+a:hover{color:#86c6ff}#examples a:hover{background:#222630}
+@media(max-width:850px){#products article,#examples{grid-template-columns:1fr;gap:10px}#products article a{text-align:left}main .row{gap:14px;font-size:14px}nav,main,section,footer{width:90%}nav{column-gap:18px}#filters{gap:5px}#filters button{padding:10px 9px}main p{max-width:100%}}
 </style>
-<header><nav><a href="#"><img src="d.svg" alt="">鼎捷数智 <b>DigiVision 平台</b></a><a href="#products">产品中心</a><a href="#solutions">解决方案</a><a href="#resources">资源中心</a><a class="cta" href="#apps">下载应用 ↓</a></nav></header>
-<div class="hero"><main><div><small>DIGIVISION　/　工业视觉</small><h1>从模型训练<br><span>到产线检测</span></h1><p>在平台端 管理样本、训练和评测模型。把检测方案带到工位，检查产品质量和作业步骤。</p><div class="row"><a class="cta" href="#products">探索产品　→</a>　<a href="#solutions">查看应用场景 ↘</a></div></div></main></div>
-<section id="products"><small>PRODUCTS</small><h2>产品中心</h2><div class="grid">
-<article><b>01　数据与模型</b><h3>平台端</h3><p>整理数据集、标注缺陷、训练模型。对比评测结果，找出漏检和误检样本，再开展下一轮训练。</p><a href="#packs">下载平台端与场景包 →</a></article>
-<article><b>02　质量检测</b><h3>视觉检测应用</h3><p>在检测工位配置相机和检测方案，查看每件产品的检测结果，定位需要人工复判的异常。</p><a href="#inspect">查看客户端 →</a></article>
-<article><b>03　作业防错</b><h3>智能工位应用</h3><p>用相机核对操作顺序，发现漏做、错序时及时提醒操作员，在当前工位完成纠正。</p><a href="#sop">下载应用 →</a></article></div></section>
-<div class="soft"><section id="solutions"><small>SOLUTIONS</small><h2>解决方案</h2><div class="grid">
-<article><img src="assembly.webp" alt="装配件"><h3>装配缺件检查</h3><p>逐一核对关键零件是否装齐，标出缺件位置，让复判人员快速找到问题。</p><a href="#inspect">视觉检测应用 →</a></article>
-<article><img src="marking.webp" alt="零件字符"><h3>字符与标识核验</h3><p>采集不同光照下的印字样本，标注字符区域，评估模型在反光、浅印条件下的识别表现。</p><a href="#packs">平台端 →</a></article>
-<article><img src="workbench.webp" alt="生产工位"><h3>工序防错</h3><p>按标准作业顺序设置检查点，检查取料、装配等动作是否按序完成。</p><a href="https://ph1bo.github.io/DigiSOP-Releases/#workbench-title">体验工序防错 →</a></article></div></section></div>
-<section id="resources"><small>RESOURCES</small><h2>资源中心</h2><div class="row" id="filters"><button data-key="packs">平台端</button><button data-key="inspect">视觉检测应用</button><button data-key="sop">智能工位应用</button></div><div id="panel" aria-live="polite"></div></section>
+<header><nav><a href="#"><img src="d.svg" alt="">鼎捷数智 <b>DigiVision 平台</b></a><a href="#solutions">解决方案</a><a href="#products">产品中心</a><a href="#resources">资源中心</a><a class="cta" href="#packs">下载场景包 ↓</a></nav></header>
+<div class="hero"><main><div><small>DIGIVISION　/　工业视觉平台</small><h1>检查每一件产品<br><span>核对每一道工序</span></h1><p>零件有没有漏装？印字对不对？操作顺序有没有错？用工位相机发现异常，让现场人员及时核对和纠正。</p><div class="row"><a class="cta" href="#solutions">查看解决方案　→</a><a href="#packs">体验演示项目 ↘</a></div></div></main></div>
+<div class="soft"><section id="solutions"><small>解决方案　/　SOLUTIONS</small><h2>产线上，哪些问题可以用视觉检查？</h2><div class="grid">
+<article><img src="assembly.webp" alt="装配件"><h3>零件有没有装齐？</h3><p>装配完成后，相机拍下工件。系统逐一检查关键位置，标出疑似缺件的区域，方便质检员对照原图复核。</p><a href="#inspect">查看视觉检测应用 →</a></article>
+<article><img src="marking.webp" alt="零件表面字符"><h3>工件上的字能读准吗？</h3><p>用反光、浅印等不同条件下的照片测试字符识别。对照标注结果，找出容易读错的字符，再调整检测方案。</p><a href="#packs">下载字符识别示例 →</a></article>
+<article><img src="workbench.webp" alt="装配操作工位"><h3>操作有没有漏步骤？</h3><p>按作业标准设置取料、装配等检查点。发现漏做或顺序不对时，在工位提醒操作员及时纠正。</p><a href="https://ph1bo.github.io/DigiSOP-Releases/#workbench-title">在线体验工序防错 ↗</a></article></div></section></div>
+<section id="products"><small>产品中心　/　PRODUCTS</small><h2>从验证方案到现场使用</h2>
+<article><b>01　视觉工程师</b><h3>平台端</h3><p>用现场照片标出缺陷，训练并对比模型。上线前先看哪些问题没检出、哪些合格品被误判。</p><a href="#packs">获取平台端与场景包 →</a></article>
+<article><b>02　质检人员</b><h3>视觉检测应用</h3><p>在产线工位连接相机，运行检测方案。按件查看检测结果，复核异常位置和现场照片。</p><a href="#inspect">查看可用版本 →</a></article>
+<article><b>03　工艺工程师</b><h3>智能工位应用</h3><p>把标准作业拆成可检查的动作，为每一步设置检查区域和顺序，让操作员当场看到遗漏的步骤。</p><a href="#sop">获取智能工位应用 →</a></article></section>
+<section id="resources"><small>资源中心　/　RESOURCES</small><h2>下载应用与演示场景包</h2><div class="row" id="filters"><button data-key="packs">平台端</button><button data-key="inspect">视觉检测应用</button><button data-key="sop">智能工位应用</button></div><div id="panel" aria-live="polite"></div></section>
 <footer>DigiVision 平台<a href="#">返回顶部 ↑</a></footer>
-<script src="resources.js"></script></html>
+<script src="resources.js?v=2"></script></html>
