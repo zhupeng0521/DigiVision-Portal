@@ -220,12 +220,7 @@ function appendDownloads(container, title, item, version, latest = false) {
     const online = releaseLink('Windows x64 · 在线安装 ↓', releaseBase + 'windows-online-v1/DigiVision-Online-x64.exe');
     online.className = 'cta';
     online.setAttribute('aria-label', '下载 Windows x64 在线安装器，运行后获取最新正式版');
-    const offline = document.createElement('details');
-    offline.className = 'offline-download';
-    const toggle = document.createElement('summary');
-    toggle.textContent = '离线安装包 · ' + version + '（共 ' + item.parts.length + ' 卷）';
-    offline.append(toggle, split);
-    container.append(online, offline);
+    container.append(online);
     return;
   }
   const files = item.variants || [{name:'', browser_download_url:item.url}];
@@ -234,11 +229,12 @@ function appendDownloads(container, title, item, version, latest = false) {
     const variant = /-Windows-x64-CUDA-Installer\.exe$/.test(file.name) ? 'CUDA 在线安装' :
       labels[i] && labels.indexOf(labels[i]) === labels.lastIndexOf(labels[i])
         ? labels[i] : files.length > 1 ? file.name : '';
-    const label = [title, variant, latest && version].filter(Boolean).join(' · ');
+    const hideVersion = latest && active === 'packs' && title === 'macOS Apple 芯片';
+    const label = [title, variant, latest && !hideVersion && version].filter(Boolean).join(' · ');
     const download = releaseLink(label + ' ↓', file.browser_download_url);
-    download.setAttribute('aria-label', '下载 ' + version + ' ' + title + (variant ? ' ' + variant : ''));
+    download.setAttribute('aria-label', '下载 ' + (hideVersion ? '' : version + ' ') + title + (variant ? ' ' + variant : ''));
     if (latest) download.className = 'cta';
-    if (file.name) download.title = file.name;
+    if (file.name && !hideVersion) download.title = file.name;
     container.append(download);
   });
 }
@@ -322,8 +318,6 @@ function renderLatest(list, records) {
       }
     }
   }
-  const offline = list.querySelector?.('.offline-download');
-  if (offline) list.append(offline);
   list.hidden = !list.childElementCount;
 }
 
