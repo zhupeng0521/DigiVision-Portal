@@ -76,6 +76,20 @@
       "sha256": "530e7751cc5273c759f602d32282e5211eebe3b5251f11fe8c4b2e30a534e37a"
     },
     {
+      "path": "versions/scenarios/ocr/v1.0.2/README.md",
+      "tag": "scenarios-ocr-v1.0.2",
+      "published": "2026-12-20T15:05:02Z",
+      "notes": "统一项目、数据集、检测模型、字符识别模型和复判说明。包含 207 个训练样本、55 个留出样本和 4 个回流样本，保留 684 个检测框。14 张图片的 OCR 试读结果与模拟质量记录分开展示。共 2 个模型、55 条模拟检测记录和 26 条复判记录。\n\n原始图片、标注和模型权重保持不变。模拟质量记录覆盖 2026 年 12 月 5 日至 11 日。\n\n在平台端打开「系统设置 → 演示场景包 → 导入场景包」，直接选择 ZIP。导入后创建独立项目，保留已有项目。",
+      "downloads": [
+        {
+          "name": "DigiVision-ocr.zip",
+          "url": "https://github.com/zhupeng0521/DigiVision-Portal/releases/download/scenarios-ocr-v1.0.2/DigiVision-ocr.zip"
+        }
+      ],
+      "sha": "30e141b277741352b9f5294266818ec40553f798",
+      "sha256": "5432e134e4588d7a7c3130fb910430b5a3e1ae74493354dd03fc73fc5fc6aebf"
+    },
+    {
       "path": "versions/sop/macos-arm64/v2.0.5/README.md",
       "tag": "v2.0.5",
       "published": "2026-12-19T14:10:57Z",
