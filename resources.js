@@ -12,8 +12,8 @@ const systems = [
   {target: 'macos-arm64', title: 'macOS Apple 芯片', suffix: /^macos-arm64\.dmg$/, installer: /\.(?:dmg|pkg)$/i}
 ];
 const demos = [
-  ['classification', '紧固件端面分类', '对比 48 张实拍照片，查看模型如何区分螺栓头端和螺母端。'],
-  ['ocr', '多目标检测与字符识别（OCR）', '查看套筒、线圈等物件的检测框和图片中的字符试读结果。']
+  ['classification', '紧固件端面分类', '对比 48 张螺栓头端和螺母端实拍图，跟踪异常复判和样本回流。'],
+  ['ocr', '多目标检测与字符识别（OCR）', '查看四类物件的检测框，在 14 张留出图上核对 OCR 试读结果。']
 ];
 let active = 'packs';
 let versions = [];
@@ -335,7 +335,7 @@ function updateDownloads() {
   renderHistory(document.querySelector('#scenario-history'), scenes, true);
   for (const el of document.querySelectorAll('#examples a')) {
     const scene = scenes.find(v => v.product === el.id);
-    el.href = scene ? Object.values(scene.downloads)[0].url : releaseBase + 'scenarios-v1/DigiVision-' + el.id + '.zip';
+    el.href = scene ? Object.values(scene.downloads)[0].url : releaseBase + 'scenarios-' + el.id + '-v1.0.2/DigiVision-' + el.id + '.zip';
     const label = el.querySelector?.('b');
     const text = scene ? '下载 ZIP · ' + scene.version + ' ↓' : '下载 ZIP ↓';
     if (label && label.textContent !== text) label.textContent = text;
@@ -506,7 +506,7 @@ async function sync() {
   releaseState = 'loading';
   updateDownloads();
   let index, releases;
-  const local = loadIndex('versions/index.json').catch(() => null).then(rows => {
+  const local = loadIndex('versions/index.json?v=102').catch(() => null).then(rows => {
     index = rows;
     if (rows?.size) displayCatalog(index, releases, false);
     return rows;
