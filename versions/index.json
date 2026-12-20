@@ -48,6 +48,37 @@
       "sha256": "f838114204bdbc3ab091a5b1570ae8738fe5c37612df5b74d56ca4f3a645af22"
     },
     {
+      "path": "versions/platform/windows-x64/v1.2.3.1015/README.md",
+      "tag": "v1.2.3.1015-windows-x64",
+      "published": "2026-12-20T16:39:13Z",
+      "notes": "### Windows x64 更新说明\n\n- 新电脑安装后可直接输入鼎捷云账号和密码，无需手动配置 App Token。账号和业务权限仍由后台管理，也可使用本机离线登录。\n- 修复 Windows 桌面端点击项目导航或返回按钮无响应的问题。\n- 修复场景包导入后，评测记录与对应训练任务版本关联不正确的问题。\n- 统一启动窗口与设备动画的深色外观。\n\n安装包采用分卷下载。手动安装时请下载全部分卷，按本页 README.md 的说明合并并校验后运行。",
+      "downloads": [
+        {
+          "name": "DigiVision-Platform-1.2.3.1015-windows-x64-setup.exe.001",
+          "url": "https://github.com/zhupeng0521/DigiVision-Portal/releases/download/v1.2.3.1015-windows-x64/DigiVision-Platform-1.2.3.1015-windows-x64-setup.exe.001"
+        },
+        {
+          "name": "DigiVision-Platform-1.2.3.1015-windows-x64-setup.exe.002",
+          "url": "https://github.com/zhupeng0521/DigiVision-Portal/releases/download/v1.2.3.1015-windows-x64/DigiVision-Platform-1.2.3.1015-windows-x64-setup.exe.002"
+        },
+        {
+          "name": "DigiVision-Platform-1.2.3.1015-windows-x64-setup.exe.003",
+          "url": "https://github.com/zhupeng0521/DigiVision-Portal/releases/download/v1.2.3.1015-windows-x64/DigiVision-Platform-1.2.3.1015-windows-x64-setup.exe.003"
+        },
+        {
+          "name": "DigiVision-Platform-1.2.3.1015-windows-x64-setup.exe.004",
+          "url": "https://github.com/zhupeng0521/DigiVision-Portal/releases/download/v1.2.3.1015-windows-x64/DigiVision-Platform-1.2.3.1015-windows-x64-setup.exe.004"
+        },
+        {
+          "name": "DigiVision-Platform-1.2.3.1015-windows-x64-setup.exe.005",
+          "url": "https://github.com/zhupeng0521/DigiVision-Portal/releases/download/v1.2.3.1015-windows-x64/DigiVision-Platform-1.2.3.1015-windows-x64-setup.exe.005"
+        }
+      ],
+      "sha": "e9af46a172f66d13aaec5d50a01aeeae80b0bdca",
+      "parts": 5,
+      "sha256": "a2ea8a5e74d44bbfa567488615597534c44c0f0cc2db7080761f99c07ad4c46d"
+    },
+    {
       "path": "versions/scenarios/classification/v1.0.0/README.md",
       "tag": "scenarios-v1",
       "published": "2026-12-19T13:12:48Z",
