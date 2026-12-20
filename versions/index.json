@@ -15,6 +15,25 @@
       "sha256": "4545d87ecbdd8bddc10350879e3478a15baf7290335900969ee957c24326448e"
     },
     {
+      "path": "versions/platform/windows-x64/v1.2.3.1013/README.md",
+      "tag": "v1.2.3.1013-windows-x64",
+      "published": "2026-12-20T06:15:16Z",
+      "notes": "### DigiVision 版本更新说明\n本次更新重点优化客户端启动速度、智能辅助标注及 Windows 安装体验。\n\n**功能优化**\n- 内置 MobileSAM 模型，支持离线智能辅助标注，无需额外下载。\n- 优化 ONNX 辅助模型导入，内置独立推理环境，无需手动安装 Python。\n- 优化鼎捷云登录流程，离线服务后台启动，减少登录等待时间。\n- 优化 NVIDIA GPU 识别及 CUDA 环境检测。\n- 优化深色主题视觉效果，提升长时间使用的舒适度。\n- 安装向导支持拖动窗口位置。\n\n**问题修复**\n- 修复部分电脑导入 ONNX 模型时推理进程异常退出的问题。\n- 修复 SAM 辅助标注服务无法正常启动的问题。\n- 改善训练引擎启动较慢导致环境检测超时的问题。\n\n**其他改进**\n- 完善运行日志及登录性能诊断，方便快速定位异常问题。\n- 提升客户端在不同硬件环境下的兼容性与稳定性。",
+      "downloads": [
+        {
+          "name": "DigiVision-Platform-1.2.3.1013-windows-x64-setup.exe.001",
+          "url": "https://github.com/zhupeng0521/DigiVision-Portal/releases/download/v1.2.3.1013-windows-x64/DigiVision-Platform-1.2.3.1013-windows-x64-setup.exe.001"
+        },
+        {
+          "name": "DigiVision-Platform-1.2.3.1013-windows-x64-setup.exe.002",
+          "url": "https://github.com/zhupeng0521/DigiVision-Portal/releases/download/v1.2.3.1013-windows-x64/DigiVision-Platform-1.2.3.1013-windows-x64-setup.exe.002"
+        }
+      ],
+      "sha": "b6c00bc793447316f0243b67e25838f3aa04828f",
+      "parts": 2,
+      "sha256": "f838114204bdbc3ab091a5b1570ae8738fe5c37612df5b74d56ca4f3a645af22"
+    },
+    {
       "path": "versions/scenarios/classification/v1.0.0/README.md",
       "tag": "scenarios-v1",
       "published": "2026-12-19T13:12:48Z",
