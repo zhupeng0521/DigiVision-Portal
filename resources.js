@@ -212,7 +212,20 @@ function splitDownload(label, {parts, name, digest}) {
 
 function appendDownloads(container, title, item, version, latest = false) {
   if (item.parts) {
-    container.append(splitDownload(latest ? title + ' · ' + version : title, item));
+    const split = splitDownload(title + ' · ' + version, item);
+    if (!latest || item.parts.length > 32) {
+      container.append(split);
+      return;
+    }
+    const online = releaseLink('Windows x64 · 在线安装 ↓', releaseBase + 'windows-online-v1/DigiVision-Online-x64.exe');
+    online.className = 'cta';
+    online.setAttribute('aria-label', '下载 Windows x64 在线安装器，运行后获取最新正式版');
+    const offline = document.createElement('details');
+    offline.className = 'offline-download';
+    const toggle = document.createElement('summary');
+    toggle.textContent = '离线安装包 · ' + version + '（共 ' + item.parts.length + ' 卷）';
+    offline.append(toggle, split);
+    container.append(online, offline);
     return;
   }
   const files = item.variants || [{name:'', browser_download_url:item.url}];
@@ -309,6 +322,8 @@ function renderLatest(list, records) {
       }
     }
   }
+  const offline = list.querySelector?.('.offline-download');
+  if (offline) list.append(offline);
   list.hidden = !list.childElementCount;
 }
 

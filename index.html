@@ -103,6 +103,9 @@ article a[href^="https"]::after {content:'↗'}
 #panel .version-history p {white-space:pre-line;margin:6px 0 2px}
 #panel .version-history .row {gap:0 20px}
 #panel .version-history button {margin-top:8px}
+#systems .offline-download {width:100%;min-width:0;text-align:left}
+#systems .offline-download > summary {color:var(--link);min-height:44px;line-height:1.6;padding:9px 0;cursor:pointer}
+#systems .offline-download > summary:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
 #panel .split-download {flex-basis:100%;width:100%;min-width:0;overflow-wrap:anywhere}
 #panel .split-download .row {gap:0 18px}
 #panel .split-download strong {color:var(--ink);font-size:1em}
@@ -435,7 +438,7 @@ article a:hover::after {transform:translateX(5px)}
   </div>
 </dialog>
 <script src="products.js?v=8"></script>
-<script src="resources.js?v=6"></script>
+<script src="resources.js?v=8"></script>
 <script src="experience.js?v=7"></script>
 </body>
 </html>
