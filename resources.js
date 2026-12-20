@@ -12,8 +12,8 @@ const systems = [
   {target: 'macos-arm64', title: 'macOS Apple 芯片', suffix: /^macos-arm64\.dmg$/, installer: /\.(?:dmg|pkg)$/i}
 ];
 const demos = [
-  ['classification', '工件分类', '用实拍照片对比不同工件，了解模型如何区分类别。'],
-  ['ocr', '工件分类与字符识别（OCR）', '打开演示项目，查看工件类别和图片中的字符标注。']
+  ['classification', '紧固件端面分类', '对比 48 张实拍照片，查看模型如何区分螺栓头端和螺母端。'],
+  ['ocr', '多目标检测与字符识别（OCR）', '查看套筒、线圈等物件的检测框和图片中的字符试读结果。']
 ];
 let active = 'packs';
 let versions = [];
@@ -217,7 +217,7 @@ function appendDownloads(container, title, item, version, latest = false) {
       container.append(split);
       return;
     }
-    const online = releaseLink('Windows x64 · 在线安装 ↓', releaseBase + 'windows-online-v1/DigiVision-Online-x64.exe');
+    const online = releaseLink('Windows x64 · 在线安装 ↓', releaseBase + 'windows-online-v2/DigiVision-Online-x64.exe');
     online.className = 'cta';
     online.setAttribute('aria-label', '下载 Windows x64 在线安装器，运行后获取最新正式版');
     container.append(online);

@@ -37,28 +37,28 @@
       "path": "versions/scenarios/classification/v1.0.0/README.md",
       "tag": "scenarios-v1",
       "published": "2026-12-19T13:12:48Z",
-      "notes": "对比实拍工件照片，查看不同类别的识别结果。",
+      "notes": "对比 48 张实拍照片，查看模型如何区分螺栓头端和螺母端。",
       "downloads": [
         {
           "name": "DigiVision-classification.zip",
           "url": "https://github.com/zhupeng0521/DigiVision-Portal/releases/download/scenarios-v1/DigiVision-classification.zip"
         }
       ],
-      "sha": "c678f8878b0a6525a4c8456b15788eaebadbe938",
+      "sha": "faf5c9c687eaa0e5b9f84839ad4a14c8bf87ac5d",
       "sha256": "0db05f6dc1d1a17431a1aba193f8c0936e1931e4ed55146668d64f006c5d835c"
     },
     {
       "path": "versions/scenarios/ocr/v1.0.0/README.md",
       "tag": "scenarios-v1",
       "published": "2026-12-19T13:12:48Z",
-      "notes": "在同一个项目中查看工件类别和批号等字符的标注。",
+      "notes": "查看套筒、线圈等物件的检测框和图片中的字符试读结果。",
       "downloads": [
         {
           "name": "DigiVision-ocr.zip",
           "url": "https://github.com/zhupeng0521/DigiVision-Portal/releases/download/scenarios-v1/DigiVision-ocr.zip"
         }
       ],
-      "sha": "10c60e5a33375ce8d6fdbb478edd792716ffdbbf",
+      "sha": "dd4115787430a898bc4473932bd8fe339a4ecc8d",
       "sha256": "530e7751cc5273c759f602d32282e5211eebe3b5251f11fe8c4b2e30a534e37a"
     },
     {

@@ -8,7 +8,7 @@
 | [视觉检测应用](inspect/) | [Windows 版本](inspect/windows-x64/) | [Mac 版本](inspect/macos-arm64/) |
 | [智能工位应用](sop/) | [Windows 版本](sop/windows-x64/) | [Mac 版本](sop/macos-arm64/) |
 
-[工件分类](scenarios/classification/) 和 [工件分类与字符识别（OCR）](scenarios/ocr/) 两个场景包可用于上述任一系统的平台端。
+[紧固件端面分类](scenarios/classification/) 和 [多目标检测与字符识别（OCR）](scenarios/ocr/) 两个场景包可用于上述任一系统的平台端。
 
 ## 发布步骤
 
@@ -26,8 +26,8 @@
 | 平台端 · Mac | `v1.2.3.1009-macos-arm64` | `DigiVision-Platform-1.2.3.1009-macos-arm64.dmg` |
 | 视觉检测应用 | `inspect-v1.2.3-windows-x64` | Windows 上传 EXE 或 MSI，Mac 上传 DMG 或 PKG |
 | 智能工位应用 | `sop-v1.2.3-macos-arm64` | 同上，可保留原文件名 |
-| 工件分类 | `scenarios-classification-v1.2.3` | `DigiVision-classification.zip` |
-| 工件分类与字符识别 | `scenarios-ocr-v1.2.3` | `DigiVision-ocr.zip` |
+| 紧固件端面分类 | `scenarios-classification-v1.2.3` | `DigiVision-classification.zip` |
+| 多目标检测与字符识别 | `scenarios-ocr-v1.2.3` | `DigiVision-ocr.zip` |
 
 平台端使用四段数字版本号，应用和场景包使用两至四段数字。两款应用的标签末尾按系统选用 `-windows-x64` 或 `-macos-arm64`。
 
