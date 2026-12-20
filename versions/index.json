@@ -48,6 +48,20 @@
       "sha256": "0db05f6dc1d1a17431a1aba193f8c0936e1931e4ed55146668d64f006c5d835c"
     },
     {
+      "path": "versions/scenarios/classification/v1.0.2/README.md",
+      "tag": "scenarios-classification-v1.0.2",
+      "published": "2026-12-20T15:04:52Z",
+      "notes": "统一项目、数据集、工位、检测方案和复判说明。通过 48 张实拍图对比螺栓头端和螺母端，另含 4 个回流样本、1 个模型、168 条模拟检测记录和 10 条复判记录。\n\n原始图片、标注和模型权重保持不变。模拟质量记录覆盖 2026 年 12 月 5 日至 11 日。\n\n在平台端打开「系统设置 → 演示场景包 → 导入场景包」，直接选择 ZIP。导入后创建独立项目，保留已有项目。",
+      "downloads": [
+        {
+          "name": "DigiVision-classification.zip",
+          "url": "https://github.com/zhupeng0521/DigiVision-Portal/releases/download/scenarios-classification-v1.0.2/DigiVision-classification.zip"
+        }
+      ],
+      "sha": "1fa31ea47072652f823fe2c5b6c4b58f161a1390",
+      "sha256": "38cec5840625c275b0cf73305ec7b0ed5c7e9e6c35df5d3792c6ab08ad1478f2"
+    },
+    {
       "path": "versions/scenarios/ocr/v1.0.0/README.md",
       "tag": "scenarios-v1",
       "published": "2026-12-19T13:12:48Z",
