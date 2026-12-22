@@ -217,7 +217,7 @@ function appendDownloads(container, title, item, version, latest = false) {
       container.append(split);
       return;
     }
-    const online = releaseLink('Windows x64 · 在线安装 ↓', releaseBase + 'windows-online-v2/DigiVision-Online-x64.exe');
+    const online = releaseLink('Windows x64 · 在线安装 ↓', releaseBase + 'windows-online-v3/DigiVision-Online-x64.exe');
     online.className = 'cta';
     online.setAttribute('aria-label', '下载 Windows x64 在线安装器，运行后获取最新正式版');
     container.append(online);
