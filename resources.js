@@ -1,6 +1,6 @@
 const panel = document.querySelector('#panel');
 const buttons = [...document.querySelectorAll('#filters button')];
-const names = { packs: '平台端', inspect: '视觉检测应用', sop: '智能工位应用' };
+const names = { industry: '行业模型包', packs: '平台端', inspect: '视觉检测应用', sop: '智能工位应用' };
 const repo = 'zhupeng0521/DigiVision-Portal';
 const releasesUrl = 'https://github.com/' + repo + '/releases';
 const releaseBase = releasesUrl + '/download/';
@@ -322,6 +322,7 @@ function renderLatest(list, records) {
 }
 
 function updateDownloads() {
+  if (active === 'industry') return;
   const records = versions.filter(v => v.product === active);
   renderLatest(document.querySelector('#systems'), records);
   renderHistory(document.querySelector('#release-history'), records.filter(v => !v.legacy));
@@ -342,9 +343,78 @@ function updateDownloads() {
   }
 }
 
+function showIndustry() {
+  const file = 'DigiVision-industry-v3-full.zip';
+  const base = releaseBase + 'industry-models-v3/';
+  const digest = '051c55c53d986c81ffb3078ec4b0394ad0fb94f4a47c8e226521b4a450f3d70e';
+  const files = Array.from({length:89}, (_, i) => file + '.' + String(i+1).padStart(3, '0'));
+  panel.innerHTML = `
+    <h3>行业模型包 v3</h3>
+    <p>Windows 和 macOS 通用 · 15 个模型 · 40 个样图选项 · 约 2.8 GB</p>
+    <p>下载前请先打开平台端的「系统设置」，确认有「行业模型包」入口。若只有「演示场景包」，请先升级到支持导入行业模型的版本。</p>
+    <div class="split-download industry-guide">
+      <h4>1. 下载并合并模型包</h4>
+      <p>新建一个空文件夹，预留至少 7 GB 空间。在该文件夹运行对应命令，自动下载 89 卷、合并 ZIP 并显示校验值。</p>
+      <div id="industry-auto"></div>
+      <details class="manual-parts"><summary>手动下载或补齐缺少的分卷</summary>
+      <p>保存到同一个空文件夹，保留原文件名和编号。前 88 卷各 32 MB，最后一卷约 3.2 MB。</p>
+      <div class="industry-parts"></div>
+
+      <p>在分卷所在文件夹打开命令行，按系统选择命令。请确认 89 卷齐全，并核对合并后的 SHA-256。</p>
+      <div id="industry-commands"></div>
+      </details>
+      <h4>2. 核对完整 ZIP 的 SHA-256</h4>
+      <p>命令输出应与下方一致。若不一致，请检查是否缺卷或下载中断，校验通过后再导入。</p>
+      <code>${digest}</code>
+      <h4>3. 在系统设置导入</h4>
+      <p>选择「行业模型包 → 导入模型包」，打开合并后的 ${file}，无需解压。导入期间请保持页面打开。</p>
+      <p>显示「已导入」后，进入「模型中心 → 行业模型库」，点击「试运行」，选择样图并运行推理。</p>
+      <hr>
+      <p>TOPIQ 含非商业使用限制。请在使用前核对各组件的许可。</p>
+      <div class="row"><a href="${base}NOTICES.txt">模型许可与样图来源 ↓</a>
+        <a href="${base}checksums.txt">分卷校验值 ↓</a>
+        <a href="${releasesUrl}/tag/industry-models-v3">GitHub Release ↗</a></div>
+    </div>`;
+  files.forEach((name, i) => {
+    const link = releaseLink('第 ' + (i + 1) + ' 卷 ↓', base + name);
+    link.setAttribute('aria-label', '下载行业模型包第 ' + (i + 1) + ' 卷');
+    panel.querySelector('.industry-parts').append(link);
+  });
+  const commands = [
+    ['Windows · 命令提示符（cmd）', 'copy /b ' + files.join('+') + ' ' + file + ' && certutil -hashfile ' + file + ' SHA256'],
+    ['macOS · 终端', 'cat ' + files.join(' ') + ' > ' + file + ' && shasum -a 256 ' + file]
+  ];
+  function addCommand(target, title, command) {
+    const details = document.createElement('details');
+    const summary = document.createElement('summary');
+    summary.textContent = title;
+    const code = document.createElement('code');
+    code.textContent = command;
+    const button = document.createElement('button');
+    button.textContent = '复制命令';
+    button.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(command);
+        button.textContent = '已复制';
+      } catch { button.textContent = '请手动复制上方命令'; }
+    };
+    const tip = document.createElement('p');
+    tip.textContent = title.startsWith('Windows') ? '在文件夹地址栏输入 cmd，回车后粘贴命令并运行。' : '在访达中右键点按文件夹，选择「新建位于文件夹位置的终端窗口」，粘贴命令并运行。';
+    details.append(summary, tip, button, code);
+    panel.querySelector(target).append(details);
+  }
+  for (const [title, command] of commands) {
+    const curl = title.startsWith('Windows') ? 'curl.exe' : 'curl';
+    addCommand('#industry-auto', title + ' · 自动下载',
+      curl + ' --fail-early --retry 3 -fLO "' + base + file + '.[001-089]" && ' + command);
+    addCommand('#industry-commands', title + ' · 仅合并校验', command);
+  }
+}
+
 function show(key) {
   active = key;
   for (const button of buttons) button.setAttribute('aria-pressed', button.dataset.key === key);
+  if (key === 'industry') return showIndustry();
   const note = {
     packs:'已安装平台端？直接下载下方场景包，导入后即可打开演示项目。',
     inspect:'用于工位相机连接、产品检测和异常复核。',
