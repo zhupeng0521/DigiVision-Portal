@@ -350,21 +350,22 @@ function showIndustry() {
   const files = Array.from({length:89}, (_, i) => file + '.' + String(i+1).padStart(3, '0'));
   panel.innerHTML = `
     <h3>行业模型包 v3</h3>
-    <p>15 个模型 · 40 个样图选项 · 约 2.8 GB</p>
+    <p>15 个模型 · 40 个样图选项 · 2.96 GB</p>
     <div class="industry-helpers">
-      <a class="cta" href="${releaseBase}industry-helper-v3/DigiVision-Download-v3.exe">下载 Windows 助手 ↓<small>x64 · EXE · 5.8 MB</small></a>
-      <a class="cta" href="${releaseBase}industry-helper-v3/DigiVision-Download-v3-mac-arm64.zip">下载 Mac 助手 ↓<small>Apple 芯片 · ZIP · 2.2 MB</small></a>
+      <a class="cta" href="${releaseBase}industry-helper-v4/DigiVision-Download-v4.exe">下载 Windows 助手 ↓<small>x64 · EXE · 7.5 MB</small></a>
+      <a class="cta" href="${releaseBase}industry-helper-v4/DigiVision-Download-v4-mac-arm64.zip">下载 Mac 助手 ↓<small>Apple 芯片 · ZIP · 2.8 MB</small></a>
     </div>
     <div class="split-download industry-guide">
       <p>请先确认平台端「系统设置」中有「行业模型包」入口，并预留至少 7 GB 空间。</p>
       <h4>1. 打开下载助手</h4>
-      <p>Windows 双击 EXE。Mac 先解压助手 ZIP，再双击 DigiVision-Download-v3。助手会自动下载、合并并校验模型包。中断后重新打开即可续传。</p>
+      <p>Windows 双击 EXE，在 Edge 窗口或默认浏览器查看进度。Mac（macOS 13 及以上）解压助手 ZIP 后，双击 DigiVision-Download-v4。</p>
+      <p>v4 助手最多 6 路并行下载，显示进度、速度和预计剩余时间。下载时请保持窗口打开，可随时暂停或继续。失败会自动重试，中断后重新打开可续传。显示「校验通过」后，点击「打开文件夹」找到合并好的 ZIP。</p>
       <h4>2. 导入模型包</h4>
       <p>在「系统设置 → 行业模型包」点击「导入模型包」，选择用户目录「下载」（Downloads）中的 <strong>${file}</strong>。模型包无需解压，导入期间请保持页面打开。</p>
       <p>显示「已导入」后，进入「模型中心 → 行业模型库」，点击「试运行」，选择样图并运行推理。</p>
       <p>助手尚未正式签名，Mac 版未经公证。若系统阻止打开，可使用下方备用下载方式。</p>
-      <div class="row"><a href="${releaseBase}industry-helper-v3/SHA256.txt">助手校验值 ↓</a>
-        <a href="${releasesUrl}/tag/industry-helper-v3">助手发布说明 ↗</a></div>
+      <div class="row"><a href="${releaseBase}industry-helper-v4/SHA256.txt">助手校验值 ↓</a>
+        <a href="${releasesUrl}/tag/industry-helper-v4">助手发布说明 ↗</a></div>
       <details class="industry-backup"><summary>备用下载方式与模型包校验</summary>
       <h4>1. 下载并合并模型包</h4>
       <p>新建一个空文件夹，预留至少 7 GB 空间。在该文件夹运行对应命令，自动下载 89 卷、合并 ZIP 并显示校验值。</p>
